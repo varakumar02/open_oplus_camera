@@ -62,6 +62,8 @@ def patched_dexes(patches):
 
 
 def apply(src, dst, patch_dir):
+    # git apply runs inside the temporary tree, so a relative path would not resolve there.
+    patch_dir = os.path.abspath(patch_dir)
     patches = sorted(
         os.path.join(patch_dir, f)
         for f in os.listdir(patch_dir)
