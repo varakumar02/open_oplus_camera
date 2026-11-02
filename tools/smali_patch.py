@@ -48,7 +48,7 @@ def run(*cmd, cwd=None):
 
 
 def jar(tool, *args):
-    run(java(), '-Xmx6g', '-jar', tool, *args)
+    run(java(), '-Xmx4g', '-jar', tool, *args)
 
 
 def patched_dexes(patches):
