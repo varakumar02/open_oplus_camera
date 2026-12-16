@@ -1,0 +1,70 @@
+Reset an unsupported 120 fps preference in 720p video
+
+Common Video shares its FPS preference across resolutions. If 120 fps carries
+over to 720p, CameraUnit rejects the session before preview starts. Normalize
+that combination when FPSHelper reads the preference so the preview and
+recorder can use the same supported value, including after reopening Camera.
+Do not trigger another camera reconfiguration for the preference correction.
+
+diff --git a/classes3/gd/b.smali b/classes3/gd/b.smali
+index d6bfb77..2213c21 100644
+--- a/classes3/gd/b.smali
++++ b/classes3/gd/b.smali
+@@ -4308,7 +4308,7 @@
+ .end method
+
+ .method public static j(Ljava/lang/String;)I
+-    .locals 2
++    .locals 4
+
+     .line 1
+     sget-object v0, Lhd/a;->d:Lcom/oplus/camera/data/DataKey;
+@@ -4328,18 +4328,44 @@
+     .line 8
+     .line 9
+     .line 10
+-    move-result-object p0
++    move-result-object v1
+
+     .line 11
+-    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
++    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+     .line 12
+     .line 13
+     .line 14
+-    move-result p0
++    move-result v1
++
++    # The normal video FPS preference is reused across resolutions.
++    const/16 v2, 0x78
++    if-ne v1, v2, :return_fps
+
++    const-string v2, "commonVideo"
++    invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v2
++    if-eqz v2, :return_fps
++
++    sget-object v2, Lje/a;->a:Lcom/oplus/camera/data/DataKey;
++    const-string v3, ""
++    invoke-static {v2, p0, v3}, Lia/m0;->b(Lcom/oplus/camera/data/DataKey;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v2
++
++    const-string v3, "video_size_720p"
++    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v2
++    if-eqz v2, :return_fps
++
++    # Persist the fallback without scheduling a second reconfiguration.
++    const-string v2, "30"
++    const/4 v3, 0x0
++    invoke-static {v0, p0, v2, v3}, Lia/m0;->h(Lcom/oplus/camera/data/DataKey;Ljava/lang/String;Ljava/lang/Object;Z)V
++    const/16 v1, 0x1e
++
++    :return_fps
+     .line 15
+-    return p0
++    return v1
+     .line 16
+     .line 17
+     .line 18
