@@ -6,6 +6,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     OplusCamera
 
+PRODUCT_PACKAGES += OplusCameraUkrainianOverlay
+
 # Framework
 PRODUCT_BOOT_JARS += \
     oplus-support-wrapper
