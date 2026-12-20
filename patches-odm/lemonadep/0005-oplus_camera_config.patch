@@ -1,5 +1,5 @@
 diff --git a/odm/etc/camera/config/oplus_camera_config b/odm/etc/camera/config/oplus_camera_config
-index a64cbd40d7881412037ba07ffcea453255dce1ca..8fb247e104430695db43838d9f30c7b98f3cd387 100644
+index a64cbd40d7881412037ba07ffcea453255dce1ca..5cca1d4b3687d885b9810ca21c1ad6cb27f5adbf 100644
 --- a/odm/etc/camera/config/oplus_camera_config
 +++ b/odm/etc/camera/config/oplus_camera_config
 @@ -88,7 +88,7 @@
@@ -63,16 +63,21 @@ index a64cbd40d7881412037ba07ffcea453255dce1ca..8fb247e104430695db43838d9f30c7b9
  {
    "VendorTag": "com.oplus.face.rectify.support",
    "Type": "Byte",
-@@ -873,7 +894,7 @@
+@@ -873,6 +894,13 @@
    "VendorTag": "com.oplus.feature.auto.micro",
    "Type": "Byte",
    "Count": "1",
--  "Value": "1"
 +  "Value": "0"
++},
++
++{
++  "VendorTag": "com.oplus.feature.qr.code.scanner.support",
++  "Type": "Byte",
++  "Count": "1",
+   "Value": "1"
  },
  
- {
-@@ -1026,7 +1047,7 @@
+@@ -1026,7 +1054,7 @@
    "VendorTag": "com.oplus.10bits.heic.encode.support",
    "Type": "Byte",
    "Count": "1",
@@ -81,7 +86,7 @@ index a64cbd40d7881412037ba07ffcea453255dce1ca..8fb247e104430695db43838d9f30c7b9
  },
  
  {
-@@ -1389,8 +1410,8 @@
+@@ -1389,8 +1417,8 @@
  {
    "VendorTag": "com.oplus.portrait.master.filter.type.list",
    "Type": "String",
@@ -92,7 +97,7 @@ index a64cbd40d7881412037ba07ffcea453255dce1ca..8fb247e104430695db43838d9f30c7b9
  },
  
  {
-@@ -1468,6 +1489,311 @@
+@@ -1468,6 +1496,311 @@
    "Type": "Byte",
    "Count": "1",
    "Value": "0"

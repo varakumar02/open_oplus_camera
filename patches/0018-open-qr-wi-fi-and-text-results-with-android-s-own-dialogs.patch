@@ -1,0 +1,676 @@
+diff --git b/classes21/com/oplus/camera/aosp/QrActions$1.smali b/classes21/com/oplus/camera/aosp/QrActions$1.smali
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d74c8df8199fd3f35b3c13a151b815c00faffdf
+--- /dev/null
++++ b/classes21/com/oplus/camera/aosp/QrActions$1.smali
+@@ -0,0 +1,50 @@
++.class Lcom/oplus/camera/aosp/QrActions$1;
++.super Landroid/app/KeyguardManager$KeyguardDismissCallback;
++.source "QrActions.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingMethod;
++    value = Lcom/oplus/camera/aosp/QrActions;->start(Landroid/content/Context;Landroid/content/Intent;)V
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# instance fields
++.field final synthetic val$context:Landroid/content/Context;
++
++.field final synthetic val$intent:Landroid/content/Intent;
++
++
++# direct methods
++.method constructor <init>(Landroid/content/Context;Landroid/content/Intent;)V
++    .locals 0
++
++    .line 73
++    iput-object p1, p0, Lcom/oplus/camera/aosp/QrActions$1;->val$context:Landroid/content/Context;
++
++    iput-object p2, p0, Lcom/oplus/camera/aosp/QrActions$1;->val$intent:Landroid/content/Intent;
++
++    invoke-direct {p0}, Landroid/app/KeyguardManager$KeyguardDismissCallback;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public onDismissSucceeded()V
++    .locals 1
++
++    .line 76
++    iget-object v0, p0, Lcom/oplus/camera/aosp/QrActions$1;->val$context:Landroid/content/Context;
++
++    iget-object p0, p0, Lcom/oplus/camera/aosp/QrActions$1;->val$intent:Landroid/content/Intent;
++
++    invoke-static {v0, p0}, Lcom/oplus/camera/aosp/QrActions;->-$$Nest$smlaunch(Landroid/content/Context;Landroid/content/Intent;)V
++
++    return-void
++.end method
+diff --git b/classes21/com/oplus/camera/aosp/QrActions.smali b/classes21/com/oplus/camera/aosp/QrActions.smali
+new file mode 100644
+index 0000000000000000000000000000000000000000..7149cd69bb5b9394b60ee812a3dbf77fb24efdb9
+--- /dev/null
++++ b/classes21/com/oplus/camera/aosp/QrActions.smali
+@@ -0,0 +1,450 @@
++.class public final Lcom/oplus/camera/aosp/QrActions;
++.super Ljava/lang/Object;
++.source "QrActions.java"
++
++
++# static fields
++.field private static final TAG:Ljava/lang/String; = "QrActions"
++
++
++# direct methods
++.method static bridge synthetic -$$Nest$smlaunch(Landroid/content/Context;Landroid/content/Intent;)V
++    .locals 0
++
++    invoke-static {p0, p1}, Lcom/oplus/camera/aosp/QrActions;->launch(Landroid/content/Context;Landroid/content/Intent;)V
++
++    return-void
++.end method
++
++.method private constructor <init>()V
++    .locals 0
++
++    .line 26
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method static field(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    .locals 7
++
++    const/4 v0, 0x0
++
++    if-eqz p0, :cond_66
++
++    const/4 v5, 0x0
++
++    const/4 v6, 0x5
++
++    const/4 v2, 0x1
++
++    const/4 v3, 0x0
++
++    .line 94
++    const-string v4, "WIFI:"
++
++    move-object v1, p0
++
++    invoke-virtual/range {v1 .. v6}, Ljava/lang/String;->regionMatches(ZILjava/lang/String;II)Z
++
++    move-result p0
++
++    if-nez p0, :cond_11
++
++    goto :goto_66
++
++    :cond_11
++    const/4 p0, 0x5
++
++    .line 97
++    invoke-virtual {v1, p0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
++
++    move-result-object p0
++
++    const/4 v1, 0x0
++
++    .line 99
++    :goto_17
++    invoke-virtual {p0}, Ljava/lang/String;->length()I
++
++    move-result v2
++
++    if-ge v1, v2, :cond_66
++
++    const/16 v2, 0x3a
++
++    .line 100
++    invoke-virtual {p0, v2, v1}, Ljava/lang/String;->indexOf(II)I
++
++    move-result v2
++
++    if-gez v2, :cond_26
++
++    return-object v0
++
++    .line 104
++    :cond_26
++    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
++
++    move-result-object v1
++
++    .line 105
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    :goto_2f
++    add-int/lit8 v2, v2, 0x1
++
++    .line 107
++    invoke-virtual {p0}, Ljava/lang/String;->length()I
++
++    move-result v4
++
++    if-ge v2, v4, :cond_58
++
++    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
++
++    move-result v4
++
++    const/16 v5, 0x3b
++
++    if-eq v4, v5, :cond_58
++
++    .line 108
++    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
++
++    move-result v4
++
++    const/16 v5, 0x5c
++
++    if-ne v4, v5, :cond_54
++
++    add-int/lit8 v5, v2, 0x1
++
++    .line 109
++    invoke-virtual {p0}, Ljava/lang/String;->length()I
++
++    move-result v6
++
++    if-ge v5, v6, :cond_54
++
++    .line 110
++    invoke-virtual {p0, v5}, Ljava/lang/String;->charAt(I)C
++
++    move-result v4
++
++    move v2, v5
++
++    .line 112
++    :cond_54
++    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
++
++    goto :goto_2f
++
++    .line 114
++    :cond_58
++    invoke-virtual {v1, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_63
++
++    .line 115
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++
++    :cond_63
++    add-int/lit8 v1, v2, 0x1
++
++    goto :goto_17
++
++    :cond_66
++    :goto_66
++    return-object v0
++.end method
++
++.method private static launch(Landroid/content/Context;Landroid/content/Intent;)V
++    .locals 2
++
++    .line 86
++    :try_start_0
++    invoke-virtual {p0, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
++    :try_end_3
++    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_3} :catch_4
++
++    return-void
++
++    :catch_4
++    move-exception p0
++
++    .line 88
++    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object p1
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    const-string v1, "no activity for "
++
++    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    const-string v0, "QrActions"
++
++    invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    return-void
++.end method
++
++.method public static share(Landroid/content/Context;Ljava/lang/String;)V
++    .locals 2
++
++    .line 62
++    new-instance v0, Landroid/content/Intent;
++
++    const-string v1, "android.intent.action.SEND"
++
++    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
++
++    const-string v1, "text/plain"
++
++    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
++
++    move-result-object v0
++
++    const-string v1, "android.intent.extra.TEXT"
++
++    .line 63
++    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
++
++    move-result-object p1
++
++    const/4 v0, 0x0
++
++    .line 64
++    invoke-static {p1, v0}, Landroid/content/Intent;->createChooser(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent;
++
++    move-result-object p1
++
++    invoke-static {p0, p1}, Lcom/oplus/camera/aosp/QrActions;->start(Landroid/content/Context;Landroid/content/Intent;)V
++
++    return-void
++.end method
++
++.method private static start(Landroid/content/Context;Landroid/content/Intent;)V
++    .locals 3
++
++    const/high16 v0, 0x10000000
++
++    .line 69
++    invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
++
++    .line 70
++    const-class v0, Landroid/app/KeyguardManager;
++
++    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/app/KeyguardManager;
++
++    .line 71
++    instance-of v1, p0, Landroid/app/Activity;
++
++    if-eqz v1, :cond_25
++
++    if-eqz v0, :cond_25
++
++    invoke-virtual {v0}, Landroid/app/KeyguardManager;->isKeyguardLocked()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_25
++
++    .line 72
++    move-object v1, p0
++
++    check-cast v1, Landroid/app/Activity;
++
++    new-instance v2, Lcom/oplus/camera/aosp/QrActions$1;
++
++    invoke-direct {v2, p0, p1}, Lcom/oplus/camera/aosp/QrActions$1;-><init>(Landroid/content/Context;Landroid/content/Intent;)V
++
++    invoke-virtual {v0, v1, v2}, Landroid/app/KeyguardManager;->requestDismissKeyguard(Landroid/app/Activity;Landroid/app/KeyguardManager$KeyguardDismissCallback;)V
++
++    return-void
++
++    .line 81
++    :cond_25
++    invoke-static {p0, p1}, Lcom/oplus/camera/aosp/QrActions;->launch(Landroid/content/Context;Landroid/content/Intent;)V
++
++    return-void
++.end method
++
++.method public static wifi(Landroid/content/Context;Ljava/lang/String;)V
++    .locals 5
++
++    .line 31
++    const-string v0, "S"
++
++    invoke-static {p1, v0}, Lcom/oplus/camera/aosp/QrActions;->field(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "P"
++
++    invoke-static {p1, v1}, Lcom/oplus/camera/aosp/QrActions;->field(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "T"
++
++    invoke-static {p1, v2}, Lcom/oplus/camera/aosp/QrActions;->field(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v2
++
++    if-nez v0, :cond_18
++
++    .line 33
++    invoke-static {p0, p1}, Lcom/oplus/camera/aosp/QrActions;->share(Landroid/content/Context;Ljava/lang/String;)V
++
++    return-void
++
++    .line 36
++    :cond_18
++    new-instance v3, Landroid/net/wifi/WifiNetworkSuggestion$Builder;
++
++    invoke-direct {v3}, Landroid/net/wifi/WifiNetworkSuggestion$Builder;-><init>()V
++
++    invoke-virtual {v3, v0}, Landroid/net/wifi/WifiNetworkSuggestion$Builder;->setSsid(Ljava/lang/String;)Landroid/net/wifi/WifiNetworkSuggestion$Builder;
++
++    move-result-object v0
++
++    .line 37
++    const-string v3, "H"
++
++    invoke-static {p1, v3}, Lcom/oplus/camera/aosp/QrActions;->field(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    const-string v4, "true"
++
++    invoke-virtual {v4, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_33
++
++    const/4 v3, 0x1
++
++    .line 38
++    invoke-virtual {v0, v3}, Landroid/net/wifi/WifiNetworkSuggestion$Builder;->setIsHiddenSsid(Z)Landroid/net/wifi/WifiNetworkSuggestion$Builder;
++
++    :cond_33
++    if-eqz v1, :cond_5b
++
++    .line 41
++    :try_start_35
++    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v3
++
++    if-nez v3, :cond_5b
++
++    const-string v3, "nopass"
++
++    invoke-virtual {v3, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-nez v3, :cond_5b
++
++    .line 42
++    const-string v3, "SAE"
++
++    invoke-virtual {v3, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-nez v3, :cond_58
++
++    const-string v3, "WPA3"
++
++    invoke-virtual {v3, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_54
++
++    goto :goto_58
++
++    .line 45
++    :cond_54
++    invoke-virtual {v0, v1}, Landroid/net/wifi/WifiNetworkSuggestion$Builder;->setWpa2Passphrase(Ljava/lang/String;)Landroid/net/wifi/WifiNetworkSuggestion$Builder;
++
++    goto :goto_5b
++
++    .line 43
++    :cond_58
++    :goto_58
++    invoke-virtual {v0, v1}, Landroid/net/wifi/WifiNetworkSuggestion$Builder;->setWpa3Passphrase(Ljava/lang/String;)Landroid/net/wifi/WifiNetworkSuggestion$Builder;
++
++    .line 48
++    :cond_5b
++    :goto_5b
++    new-instance v1, Ljava/util/ArrayList;
++
++    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
++
++    .line 49
++    invoke-virtual {v0}, Landroid/net/wifi/WifiNetworkSuggestion$Builder;->build()Landroid/net/wifi/WifiNetworkSuggestion;
++
++    move-result-object v0
++
++    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++
++    .line 50
++    new-instance v0, Landroid/content/Intent;
++
++    const-string v2, "android.settings.WIFI_ADD_NETWORKS"
++
++    invoke-direct {v0, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
++
++    const-string v2, "android.provider.extra.WIFI_NETWORK_LIST"
++
++    .line 51
++    invoke-virtual {v0, v2, v1}, Landroid/content/Intent;->putParcelableArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
++
++    move-result-object v0
++
++    .line 52
++    invoke-static {p0, v0}, Lcom/oplus/camera/aosp/QrActions;->start(Landroid/content/Context;Landroid/content/Intent;)V
++    :try_end_77
++    .catch Ljava/lang/RuntimeException; {:try_start_35 .. :try_end_77} :catch_78
++
++    return-void
++
++    :catch_78
++    move-exception v0
++
++    .line 55
++    const-string v1, "QrActions"
++
++    const-string v2, "wifi code not usable"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    .line 56
++    invoke-static {p0, p1}, Lcom/oplus/camera/aosp/QrActions;->share(Landroid/content/Context;Ljava/lang/String;)V
++
++    return-void
++.end method
+diff --git a/classes21/com/oplus/scanengine/router/routers/c.smali b/classes21/com/oplus/scanengine/router/routers/c.smali
+index 3585696bb819b07ce406cf9dc0c57cfa7d8a2821..d03dc512074d9c6917aa244afa55302b42c8481b 100644
+--- a/classes21/com/oplus/scanengine/router/routers/c.smali
++++ b/classes21/com/oplus/scanengine/router/routers/c.smali
+@@ -530,12 +530,9 @@
+ 
+     .line 249
+     :cond_f8
++    # no ColorOS browser: any app that handles web search
+     const-string v0, "com.android.browser"
+ 
+-    .line 250
+-    .line 251
+-    invoke-virtual {v7, v0}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+-
+     .line 252
+     .line 253
+     .line 254
+@@ -660,88 +657,16 @@
+ 
+     .line 310
+     :cond_135
+-    const-string v0, "ACTION_WEB_SEARCH "
++    # last resort: the share sheet (copy, search, send) instead of the HeyTap browser
++    iget-object p0, p2, Lau/e;->b:Ljava/lang/String;
+ 
+-    .line 311
+-    .line 312
+-    invoke-static {p0, v0}, Lcom/oplus/scanengine/common/utils/c$a;->a(Ljava/lang/String;Ljava/lang/String;)V
++    invoke-static {p1, p0}, Lcom/oplus/camera/aosp/QrActions;->share(Landroid/content/Context;Ljava/lang/String;)V
+ 
+-    .line 313
+-    .line 314
+-    .line 315
+-    new-instance p0, Landroid/content/Intent;
+-
+-    .line 316
+-    .line 317
+-    invoke-direct {p0, v6}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+-
+-    .line 318
+-    .line 319
+-    .line 320
+-    iget-object p2, p2, Lau/e;->b:Ljava/lang/String;
+-
+-    .line 321
+-    .line 322
+-    invoke-virtual {p0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+-
+-    .line 323
+-    .line 324
+-    .line 325
+-    invoke-virtual {p0, v4}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+-
+-    .line 326
+-    .line 327
+-    .line 328
+-    invoke-virtual {p0, v3}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+-
+-    .line 329
+-    .line 330
+-    .line 331
+-    :try_start_14a
+-    invoke-virtual {p1, p0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+-
+-    .line 332
+-    .line 333
+-    .line 334
+     if-eqz p3, :cond_15f
+ 
+-    .line 335
+-    .line 336
+     invoke-virtual {p3}, Lcom/oplus/scanengine/router/d$b;->onSuccess()V
+-    :try_end_152
+-    .catch Ljava/lang/Exception; {:try_start_14a .. :try_end_152} :catch_153
+-
+-    .line 337
+-    .line 338
+-    .line 339
+-    goto :goto_15f
+-
+-    .line 340
+-    :catch_153
+-    if-eqz p3, :cond_15f
+-
+-    .line 341
+-    .line 342
+-    new-instance p0, Ljava/lang/Exception;
+-
+-    .line 343
+-    .line 344
+-    const-string p1, "startActivity error"
+-
+-    .line 345
+-    .line 346
+-    invoke-direct {p0, p1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+-
+-    .line 347
+-    .line 348
+-    .line 349
+-    invoke-virtual {p3, p0}, Lcom/oplus/scanengine/router/d$b;->a(Ljava/lang/Throwable;)V
+ 
+-    .line 350
+-    .line 351
+-    .line 352
+     :cond_15f
+-    :goto_15f
+     return-void
+     .line 353
+     .line 354
+diff --git a/classes21/com/oplus/scanengine/router/routers/y.smali b/classes21/com/oplus/scanengine/router/routers/y.smali
+index 675295d4ee9d71dcd853e9e30b0bb588e083f8f3..b6eb9f65225183bad031a42343a7714ebfba6f66 100644
+--- a/classes21/com/oplus/scanengine/router/routers/y.smali
++++ b/classes21/com/oplus/scanengine/router/routers/y.smali
+@@ -219,39 +219,16 @@
+     .line 97
+     .line 98
+     .line 99
+-    if-eqz p3, :cond_6e
+-
+-    .line 100
+-    .line 101
+-    new-instance p0, Ljava/lang/RuntimeException;
+-
+-    .line 102
+-    .line 103
+-    const-string v0, "start wifi fail"
+-
+-    .line 104
+-    .line 105
+-    invoke-direct {p0, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+-
+-    .line 106
+-    .line 107
+-    .line 108
+-    invoke-virtual {p3, p0}, Lcom/oplus/scanengine/router/d$b;->a(Ljava/lang/Throwable;)V
+-
+-    .line 109
+-    .line 110
+-    .line 111
+-    :cond_6e
+-    new-instance p0, Lcom/oplus/scanengine/router/routers/c;
+-
+-    .line 112
+-    .line 113
+-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+-
+-    .line 114
+-    .line 115
+-    .line 116
+-    invoke-virtual {p0, p1, p2, v4}, Lcom/oplus/scanengine/router/routers/c;->a(Landroid/content/Context;Lau/e;Lcom/oplus/scanengine/router/d$b;)V
++    # no ColorOS Wi-Fi settings: Android's add-network dialog
++    iget-object p0, p2, Lau/e;->b:Ljava/lang/String;
++
++    invoke-static {p1, p0}, Lcom/oplus/camera/aosp/QrActions;->wifi(Landroid/content/Context;Ljava/lang/String;)V
++
++    if-eqz p3, :cond_aosp_wifi_done
++
++    invoke-virtual {p3}, Lcom/oplus/scanengine/router/d$b;->onSuccess()V
++
++    :cond_aosp_wifi_done
+ 
+     .line 117
+     .line 118
