@@ -1,5 +1,5 @@
 diff --git a/odm/etc/camera/config/oplus_camera_config b/odm/etc/camera/config/oplus_camera_config
-index 35f72fafd6b45d4d1bd3e658f855a72ea0dcf84c..3b5c350fa43466e47c7a1eacde3a2de0c9b5c785 100644
+index 35f72fafd6b45d4d1bd3e658f855a72ea0dcf84c..9fdbfcaffafe5987762333b93cea36b5f632a757 100644
 --- a/odm/etc/camera/config/oplus_camera_config
 +++ b/odm/etc/camera/config/oplus_camera_config
 @@ -60,7 +60,7 @@
@@ -43,6 +43,15 @@ index 35f72fafd6b45d4d1bd3e658f855a72ea0dcf84c..3b5c350fa43466e47c7a1eacde3a2de0
  {
    "VendorTag": "com.oplus.feature.super.text.support",
    "Type": "Byte",
+@@ -852,7 +859,7 @@
+   "VendorTag": "com.oplus.feature.auto.micro",
+   "Type": "Byte",
+   "Count": "1",
+-  "Value": "1"
++  "Value": "0"
+ },
+ 
+ {
 @@ -998,7 +1005,7 @@
    "VendorTag": "com.oplus.10bits.heic.encode.support",
    "Type": "Byte",
