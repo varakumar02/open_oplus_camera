@@ -1,0 +1,19 @@
+diff --git a/classes7/com/oplus/camera/ui/menu/s0.smali b/classes7/com/oplus/camera/ui/menu/s0.smali
+index d91d0490b4dbb89c67d4c48b4015256120b34722..2a896685063d90816f3331c7db4d1e834b5dc7fa 100644
+--- a/classes7/com/oplus/camera/ui/menu/s0.smali
++++ b/classes7/com/oplus/camera/ui/menu/s0.smali
+@@ -8275,12 +8275,8 @@
+ 
+     invoke-direct {v3, v5, v4}, Lcom/oplus/camera/ui/menu/PreferenceMenuOptionInfo$a;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    const v4, 0x7f1106c3
+-
+-    .line 910
+-    invoke-virtual {v1, v4}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+-
+-    move-result-object v4
++    # Focus lock (subject tracking while recording) is off by default
++    const-string v4, "off"
+ 
+     invoke-virtual {v3, v4}, Lcom/oplus/camera/ui/menu/PreferenceMenuOptionInfo$a;->R(Ljava/lang/String;)V
+ 
