@@ -1,0 +1,33 @@
+finish 10-bit video when recording stops
+
+classes com/oplus/ocs/camera/producer/mode/VideoMode isEndOfStreamNeeded() returns true for a 10-bit video
+session. The video stabiliser looks 15 frames ahead; without org.quic.camera.recording.endOfStream the HAL
+keeps waiting for the last frames once the recorder stream is gone, the preview stops and the camera stays
+frozen until it is reopened. The HAL takes the tag but does not list com.oplus.custom.video.endofstream for
+the rear logical camera, so the stock check said no.
+
+diff --git a/classes/com/oplus/ocs/camera/producer/mode/VideoMode.smali b/classes/com/oplus/ocs/camera/producer/mode/VideoMode.smali
+index 3b10ab7..a2f0c05 100644
+--- a/classes/com/oplus/ocs/camera/producer/mode/VideoMode.smali
++++ b/classes/com/oplus/ocs/camera/producer/mode/VideoMode.smali
+@@ -6497,6 +6497,20 @@
+ .method protected isEndOfStreamNeeded(Lcom/oplus/ocs/camera/metadata/parameter/Parameter;Ljava/lang/String;)Z
+     .locals 6
+ 
++    # 10-bit video: the stabiliser looks 15 frames ahead. Without the end of stream signal the HAL waits for the
++    # last frames forever when recording stops. It takes the signal but does not list it for this camera.
++    invoke-virtual {p0, p2}, Lcom/oplus/ocs/camera/producer/mode/VideoMode;->isVideo10BitOpen(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_eos_stock
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_eos_stock
++
+     .line 1689
+     sget-object v0, Lcom/oplus/ocs/camera/common/util/CameraConfigBase;->KEY_SUPPORT_END_VIDEO_EIS_STREAM:Lcom/oplus/ocs/camera/common/util/CameraConfigBase$Key;
+ 
