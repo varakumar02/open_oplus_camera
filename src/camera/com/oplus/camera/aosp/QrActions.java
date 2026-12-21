@@ -9,25 +9,74 @@ import android.app.Activity;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.net.wifi.WifiNetworkSuggestion;
 import android.provider.Settings;
 import android.util.Log;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 /**
  * QR results the camera's scan engine only sends to ColorOS apps: a Wi-Fi code opens Android's
- * "Save network?" dialog, any other text opens the share sheet (copy, search, send).
+ * "Save network?" dialog, phone / SMS / mail / map / payment codes open the app for them, any
+ * other text opens the share sheet (copy, search, send).
  */
 public final class QrActions {
 
     private static final String TAG = "QrActions";
 
+    /** The code as it was read; the scan engine's parser drops escaped characters. */
+    static volatile String sRaw;
+
     private QrActions() {
     }
 
+    /** Called with every decoded code. */
+    public static void raw(String text) {
+        if (text != null && !text.isEmpty()) {
+            sRaw = text;
+        }
+    }
+
+    /** Opens the app for a code that is a link of another kind than http, e.g. tel: or upi:. */
+    public static boolean open(Context context, String text) {
+        String link = link(sRaw != null ? sRaw : text);
+        if (link == null) {
+            return false;
+        }
+        // just try: package visibility hides most apps from a query
+        return start(context, new Intent(Intent.ACTION_VIEW, Uri.parse(link)));
+    }
+
+    /** The link to view, or null for http(s), plain text and links that must stay in the camera. */
+    static String link(String text) {
+        int colon = text.indexOf(':');
+        if (colon < 2 || !text.substring(0, colon).matches("[A-Za-z][A-Za-z0-9+.-]*")
+                || text.length() == colon + 1 || Character.isWhitespace(text.charAt(colon + 1))) {
+            return null;
+        }
+        String scheme = text.substring(0, colon).toLowerCase(Locale.ROOT);
+        String rest = text.substring(colon + 1);
+        switch (scheme) {
+            case "http": case "https": case "wifi": case "begin": case "mecard":
+            case "file": case "content": case "javascript": case "intent": case "android-app":
+            case "data": case "about":
+                return null;
+            case "sms": case "smsto": case "mms": case "mmsto": {
+                // SMSTO:number:message
+                int c = rest.indexOf(':');
+                return c < 0 ? "smsto:" + rest
+                        : "smsto:" + rest.substring(0, c) + "?body=" + Uri.encode(rest.substring(c + 1));
+            }
+            default:
+                return scheme + ":" + rest;
+        }
+    }
+
     /** "WIFI:T:WPA;S:name;P:secret;H:false;;" -> Android's add-network dialog. */
-    public static void wifi(Context context, String raw) {
+    public static void wifi(Context context, String parsed) {
+        String raw = field(sRaw, "S") != null ? sRaw : parsed;
         String ssid = field(raw, "S"), pass = field(raw, "P"), type = field(raw, "T");
         if (ssid == null) {
             share(context, raw);
@@ -65,7 +114,7 @@ public final class QrActions {
     }
 
     /** Over the lock screen (secure camera) the user unlocks first. */
-    private static void start(Context context, Intent intent) {
+    private static boolean start(Context context, Intent intent) {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         KeyguardManager km = context.getSystemService(KeyguardManager.class);
         if (context instanceof Activity && km != null && km.isKeyguardLocked()) {
@@ -76,16 +125,18 @@ public final class QrActions {
                             launch(context, intent);
                         }
                     });
-            return;
+            return true;
         }
-        launch(context, intent);
+        return launch(context, intent);
     }
 
-    private static void launch(Context context, Intent intent) {
+    private static boolean launch(Context context, Intent intent) {
         try {
             context.startActivity(intent);
+            return true;
         } catch (RuntimeException e) {
             Log.w(TAG, "no activity for " + intent, e);
+            return false;
         }
     }
 
