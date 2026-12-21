@@ -1,0 +1,207 @@
+diff --git a/classes7/mm/DV.smali b/classes7/mm/DV.smali
+index 4a59086dfe52bf4dbae6fa37afba0582222f417a..0079154cf3946ab00981290ce82b9574f2ed26b6 100644
+--- a/classes7/mm/DV.smali
++++ b/classes7/mm/DV.smali
+@@ -1217,7 +1217,7 @@
+ .method public static resume(Landroid/app/Activity;)V
+     .locals 2
+ 
+-    invoke-static {}, Lmm/FormatDefaults;->init()V
++    invoke-static {p0}, Lmm/FormatDefaults;->init(Landroid/app/Activity;)V
+ 
+     .line 150
+     new-instance v0, Ljava/lang/ref/WeakReference;
+diff --git a/classes7/mm/FormatDefaults.smali b/classes7/mm/FormatDefaults.smali
+index 99ffac7dba8e5c11840c349d6c82554398e21c05..6fd323df7d2fb5654a3eaaa05b1ec4820c765831 100644
+--- a/classes7/mm/FormatDefaults.smali
++++ b/classes7/mm/FormatDefaults.smali
+@@ -11,95 +11,154 @@
+ .method public constructor <init>()V
+     .locals 0
+ 
+-    .line 8
++    .line 11
+     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+ 
+     return-void
+ .end method
+ 
+-.method public static init()V
++.method static focusLockOff(Landroid/app/Activity;)V
+     .locals 4
+ 
+-    .line 12
++    .line 17
++    const-string v0, "aosp_defaults"
++
++    const/4 v1, 0x0
++
++    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
++
++    move-result-object p0
++
++    .line 18
++    const-string v0, "focus_lock_off"
++
++    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_10
++
++    return-void
++
++    .line 19
++    :cond_10
++    invoke-static {}, Lcom/oplus/camera/data/DataManager;->getInstance()Lcom/oplus/camera/data/DataManager;
++
++    move-result-object v1
++
++    sget-object v2, Ln9/d;->n0:Lcom/oplus/camera/data/DataKey;
++
++    const-string v3, "off"
++
++    invoke-virtual {v1, v2, v3}, Lcom/oplus/camera/data/DataManager;->g(Lcom/oplus/camera/data/DataKey;Ljava/lang/Object;)V
++
++    .line 20
++    invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
++
++    move-result-object p0
++
++    const/4 v1, 0x1
++
++    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
++
++    move-result-object p0
++
++    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
++
++    .line 21
++    return-void
++.end method
++
++.method public static init(Landroid/app/Activity;)V
++    .locals 3
++
++    .line 24
+     const-string v0, "H265"
+ 
+     const-string v1, "HEIF"
+ 
+     sget-boolean v2, Lmm/FormatDefaults;->done:Z
+ 
+-    if-eqz v2, :cond_0
++    if-eqz v2, :cond_9
+ 
+-    goto :goto_0
++    return-void
+ 
+-    :cond_0
++    .line 25
++    :cond_9
+     const/4 v2, 0x1
+ 
+-    .line 13
+     sput-boolean v2, Lmm/FormatDefaults;->done:Z
+ 
+-    .line 15
+-    :try_start_0
++    .line 27
++    :try_start_c
++    invoke-static {p0}, Lmm/FormatDefaults;->focusLockOff(Landroid/app/Activity;)V
++
++    .line 28
+     invoke-static {}, Lcom/oplus/camera/data/DataManager;->getInstance()Lcom/oplus/camera/data/DataManager;
+ 
+-    move-result-object v2
++    move-result-object p0
+ 
+-    .line 16
+-    sget-object v3, Ln9/d;->B0:Lcom/oplus/camera/data/DataKey;
++    .line 29
++    sget-object v2, Ln9/d;->B0:Lcom/oplus/camera/data/DataKey;
+ 
+-    invoke-static {v2, v3, v1}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
++    invoke-static {p0, v2, v1}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
+ 
+-    .line 17
+-    sget-object v3, Ln9/d;->C0:Lcom/oplus/camera/data/DataKey;
++    .line 30
++    sget-object v2, Ln9/d;->C0:Lcom/oplus/camera/data/DataKey;
+ 
+-    invoke-static {v2, v3, v1}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
++    invoke-static {p0, v2, v1}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
+ 
+-    .line 18
++    .line 31
+     sget-object v1, Ln9/d;->z0:Lcom/oplus/camera/data/DataKey;
+ 
+-    invoke-static {v2, v1, v0}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
++    invoke-static {p0, v1, v0}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
+ 
+-    .line 19
++    .line 32
+     sget-object v1, Ln9/f;->p:Lcom/oplus/camera/data/DataKey;
+ 
+-    invoke-static {v2, v1, v0}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
++    invoke-static {p0, v1, v0}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
+ 
+-    .line 20
++    .line 33
+     sget-object v0, Ln9/d;->N0:Lcom/oplus/camera/data/DataKey;
+ 
+     const-string v1, "on"
+ 
+-    invoke-static {v2, v0, v1}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++    invoke-static {p0, v0, v1}, Lmm/FormatDefaults;->set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
++    :try_end_2e
++    .catchall {:try_start_c .. :try_end_2e} :catchall_2f
+ 
+-    return-void
++    .line 36
++    goto :goto_37
+ 
+-    :catchall_0
+-    move-exception v0
++    .line 34
++    :catchall_2f
++    move-exception p0
+ 
+-    .line 22
+-    const-string v1, "FormatDefaults"
++    .line 35
++    const-string v0, "FormatDefaults"
+ 
+-    const-string v2, "not applied"
++    const-string v1, "not applied"
+ 
+-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++    invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+ 
+-    :goto_0
++    .line 37
++    :goto_37
+     return-void
+ .end method
+ 
+ .method static set(Lcom/oplus/camera/data/DataManager;Lcom/oplus/camera/data/DataKey;Ljava/lang/String;)V
+     .locals 1
+ 
+-    .line 27
++    .line 40
+     invoke-virtual {p0, p1}, Lcom/oplus/camera/data/DataManager;->c(Lcom/oplus/camera/data/DataKey;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+-    if-nez v0, :cond_0
++    if-nez v0, :cond_9
+ 
+     invoke-virtual {p0, p1, p2}, Lcom/oplus/camera/data/DataManager;->g(Lcom/oplus/camera/data/DataKey;Ljava/lang/Object;)V
+ 
+-    :cond_0
++    .line 41
++    :cond_9
+     return-void
+ .end method

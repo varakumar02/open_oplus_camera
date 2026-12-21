@@ -1,5 +1,8 @@
 package mm;
 
+import android.app.Activity;
+import android.content.SharedPreferences;
+
 import com.oplus.camera.data.DataKey;
 import com.oplus.camera.data.DataManager;
 
@@ -8,10 +11,20 @@ import com.oplus.camera.data.DataManager;
 public final class FormatDefaults {
     static boolean done;
 
-    public static void init() {
+    // Focus lock was saved as "on" by itself the first time the settings opened. The config default is off now
+    // (com.oplus.track.focus.default.closed); turn a value saved before that off, once.
+    static void focusLockOff(Activity a) {
+        SharedPreferences p = a.getSharedPreferences("aosp_defaults", 0);
+        if (p.getBoolean("focus_lock_off", false)) return;
+        DataManager.getInstance().g(n9.d.n0, "off");
+        p.edit().putBoolean("focus_lock_off", true).apply();
+    }
+
+    public static void init(Activity a) {
         if (done) return;
         done = true;
         try {
+            focusLockOff(a);
             DataManager m = DataManager.getInstance();
             set(m, n9.d.B0, "HEIF");   // photo codec
             set(m, n9.d.C0, "HEIF");   // photo codec restored outside 10-bit modes
