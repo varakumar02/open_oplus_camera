@@ -1,0 +1,27 @@
+diff --git a/classes7/mm/DV.smali b/classes7/mm/DV.smali
+index 4c3ef72be33735548f7b331e63a8bd3ce61343de..2f02dc0f7d84225823bad086eda8ef11ab2bd742 100644
+--- a/classes7/mm/DV.smali
++++ b/classes7/mm/DV.smali
+@@ -1575,13 +1575,8 @@
+ 
+     const/16 v4, 0x1e
+ 
+-    if-ne v3, v4, :cond_2a
++    if-eq v3, v4, :cond_size
+ 
+-    move v1, v2
+-
+-    goto :goto_3d
+-
+-    :cond_2a
+     invoke-virtual {p0}, Lom/t0;->Qa()I
+ 
+     move-result p0
+@@ -1590,6 +1585,7 @@
+ 
+     if-ne p0, v3, :cond_3d
+ 
++    :cond_size
+     if-nez v2, :cond_3c
+ 
+     const-string p0, "video_size_4kuhd"
