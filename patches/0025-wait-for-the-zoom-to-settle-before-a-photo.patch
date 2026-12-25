@@ -1,0 +1,154 @@
+diff --git b/classes2/com/oplus/camera/aosp/ZoomSettle.smali b/classes2/com/oplus/camera/aosp/ZoomSettle.smali
+new file mode 100644
+index 0000000000000000000000000000000000000000..13953aa0685a432bc2128406b3a8d5d8e27fd792
+--- /dev/null
++++ b/classes2/com/oplus/camera/aosp/ZoomSettle.smali
+@@ -0,0 +1,114 @@
++.class public final Lcom/oplus/camera/aosp/ZoomSettle;
++.super Ljava/lang/Object;
++.source "ZoomSettle.java"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# static fields
++.field private static volatile sLast:J
++
++.field private static sPending:Z
++
++
++# instance fields
++.field private final mEvent:Ljava/lang/Object;
++
++.field private final mTarget:Ljava/util/function/Consumer;
++
++
++# direct methods
++.method private constructor <init>(Ljava/util/function/Consumer;Ljava/lang/Object;)V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lcom/oplus/camera/aosp/ZoomSettle;->mTarget:Ljava/util/function/Consumer;
++
++    iput-object p2, p0, Lcom/oplus/camera/aosp/ZoomSettle;->mEvent:Ljava/lang/Object;
++
++    return-void
++.end method
++
++.method public static changed()V
++    .locals 2
++
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v0
++
++    sput-wide v0, Lcom/oplus/camera/aosp/ZoomSettle;->sLast:J
++
++    return-void
++.end method
++
++.method public static hold(Ljava/util/function/Consumer;Ljava/lang/Object;)Z
++    .locals 6
++
++    sget-wide v0, Lcom/oplus/camera/aosp/ZoomSettle;->sLast:J
++
++    const-wide/16 v2, 0x190
++
++    add-long/2addr v0, v2
++
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v2
++
++    sub-long/2addr v0, v2
++
++    const-wide/16 v2, 0x0
++
++    cmp-long v2, v0, v2
++
++    if-gtz v2, :cond_hold
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_hold
++    const/4 v5, 0x1
++
++    sget-boolean v2, Lcom/oplus/camera/aosp/ZoomSettle;->sPending:Z
++
++    if-nez v2, :cond_done
++
++    sput-boolean v5, Lcom/oplus/camera/aosp/ZoomSettle;->sPending:Z
++
++    new-instance v2, Landroid/os/Handler;
++
++    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
++
++    move-result-object v3
++
++    invoke-direct {v2, v3}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++
++    new-instance v3, Lcom/oplus/camera/aosp/ZoomSettle;
++
++    invoke-direct {v3, p0, p1}, Lcom/oplus/camera/aosp/ZoomSettle;-><init>(Ljava/util/function/Consumer;Ljava/lang/Object;)V
++
++    invoke-virtual {v2, v3, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++
++    :cond_done
++    return v5
++.end method
++
++
++# virtual methods
++.method public run()V
++    .locals 2
++
++    const/4 v0, 0x0
++
++    sput-boolean v0, Lcom/oplus/camera/aosp/ZoomSettle;->sPending:Z
++
++    iget-object v0, p0, Lcom/oplus/camera/aosp/ZoomSettle;->mTarget:Ljava/util/function/Consumer;
++
++    iget-object v1, p0, Lcom/oplus/camera/aosp/ZoomSettle;->mEvent:Ljava/lang/Object;
++
++    invoke-interface {v0, v1}, Ljava/util/function/Consumer;->accept(Ljava/lang/Object;)V
++
++    return-void
++.end method
+diff --git a/classes2/jc/p.smali b/classes2/jc/p.smali
+index 3e3a31eb39471fc981e638aef37d8a4402cda930..5eeaec40cdc768a0af8cb2c8e82cae70b2e500f2 100644
+--- a/classes2/jc/p.smali
++++ b/classes2/jc/p.smali
+@@ -239,6 +239,16 @@
+ 
+     .line 44
+     :pswitch_2b
++    # A photo sent right after a zoom change hangs the HAL: wait until the zoom is still
++    invoke-static {p0, p1}, Lcom/oplus/camera/aosp/ZoomSettle;->hold(Ljava/util/function/Consumer;Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_zoom_still
++
++    return-void
++
++    :cond_zoom_still
+     iget-object p0, p0, Ljc/p;->b:Ljava/lang/Object;
+ 
+     .line 45
+diff --git a/classes7/gl/j0.smali b/classes7/gl/j0.smali
+index ca07bcbfd010d40be2d5dd3255b58d5119c6a1fa..53ad3aaf093bf27af07a8060c74538510b109f91 100644
+--- a/classes7/gl/j0.smali
++++ b/classes7/gl/j0.smali
+@@ -34836,6 +34836,8 @@
+ 
+     .line 12
+     .line 13
++    invoke-static {}, Lcom/oplus/camera/aosp/ZoomSettle;->changed()V
++
+     const-string v2, "CameraTest change zoom: "
+ 
+     .line 14
