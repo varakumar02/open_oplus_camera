@@ -23,6 +23,7 @@ from extract_utils.main import (
 )
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), 'tools'))
+import aps_heif_patch  # noqa: E402
 import smali_patch  # noqa: E402
 
 
@@ -50,12 +51,16 @@ def smali_patches(patch_dir: str) -> blob_fixup:
     return blob_fixup().call(impl, need_tmp_dir=False)
 
 
+def aps_heif(ctx, file, file_path, *args, **kwargs):
+    aps_heif_patch.apply(file_path, file_path)
+
 
 blob_fixups: blob_fixups_user_type = {
     'system_ext/priv-app/OplusCamera/OplusCamera.apk': smali_patches('patches'),
     'system_ext/framework/com.oplus.camera.unit.sdk.jar': smali_patches('patches-sdk'),
     'system_ext/priv-app/OppoGallery2/OppoGallery2.apk': smali_patches('patches-gallery'),
     'system_ext/app/FileEncryption/FileEncryption.apk': smali_patches('patches-safe'),
+    'system_ext/lib64/libAPSClient-cmd-jni.so': blob_fixup().call(aps_heif, need_tmp_dir=False),
 }  # fmt: skip
 
 # The blobs go to vendor/oplus/camera-blobs (the open_oplus_camera_blobs repo); this repo only
