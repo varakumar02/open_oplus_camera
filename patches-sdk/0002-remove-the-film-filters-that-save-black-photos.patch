@@ -1,0 +1,36 @@
+diff --git a/classes/com/oplus/ocs/camera/ipusdk/processunit/filter/list/FilterGroupManager.smali b/classes/com/oplus/ocs/camera/ipusdk/processunit/filter/list/FilterGroupManager.smali
+index 43e3f47fedd362c30f5784acba026d32886f552a..4dfda27fa48f9f48c60172fecfa7d2a6d2dbe808 100644
+--- a/classes/com/oplus/ocs/camera/ipusdk/processunit/filter/list/FilterGroupManager.smali
++++ b/classes/com/oplus/ocs/camera/ipusdk/processunit/filter/list/FilterGroupManager.smali
+@@ -1541,30 +1541,8 @@
+ .method private static initOS15FilmFilterGroup(Lcom/oplus/ocs/camera/ipusdk/processunit/filter/list/FilterGroup;)V
+     .locals 2
+ 
+-    const-string v0, "fuji_cc.bin"
+-
+-    const-string v1, "R.string.camera_filter_oplus_qing_xin"
+-
+-    .line 234
+-    invoke-virtual {p0, v0, v1}, Lcom/oplus/ocs/camera/ipusdk/processunit/filter/list/FilterGroup;->addFrontAndBack(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const-string v0, "fuji-nc.bin"
+-
+-    const-string v1, "R.string.camera_filter_oplus_fu_gu"
+-
+-    .line 235
+-    invoke-virtual {p0, v0, v1}, Lcom/oplus/ocs/camera/ipusdk/processunit/filter/list/FilterGroup;->addFrontAndBack(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const-string v0, "fuji-proNegHi.bin"
+-
+-    const-string v1, "R.string.camera_filter_oplus_tong_tou"
+-
+-    .line 236
+-    invoke-virtual {p0, v0, v1}, Lcom/oplus/ocs/camera/ipusdk/processunit/filter/list/FilterGroup;->addFrontAndBack(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const/4 p0, 0x3
++    const/4 p0, 0x0
+ 
+-    .line 237
+     sput p0, Lcom/oplus/ocs/camera/ipusdk/processunit/filter/list/FilterGroupManager;->sFujiFilterSize:I
+ 
+     return-void
