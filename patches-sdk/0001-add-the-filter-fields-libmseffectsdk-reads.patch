@@ -1,0 +1,40 @@
+diff --git a/classes/com/meicam/effect/sdk/SMsEffectParam.smali b/classes/com/meicam/effect/sdk/SMsEffectParam.smali
+index 15ec4d5f8ca7b1190e163268a83a7c8e77a89c62..d22cb1c9a1864260b8e0fe5744a1c1b3f8b86cb5 100644
+--- a/classes/com/meicam/effect/sdk/SMsEffectParam.smali
++++ b/classes/com/meicam/effect/sdk/SMsEffectParam.smali
+@@ -8,6 +8,10 @@
+ 
+ .field public blackSoftType:I
+ 
++.field public c800tEnable:Z
++
++.field public colorTemperature:F
++
+ .field public grainAmount:F
+ 
+ .field public grainEnable:Z
+@@ -22,6 +26,14 @@
+ 
+ .field public lutFilePath:Ljava/lang/String;
+ 
++.field public maxColorTemperature:F
++
++.field public minColorTemperature:F
++
++.field public scale:F
++
++.field public secondIntpFactor:F
++
+ .field public secondLutFilePath:Ljava/lang/String;
+ 
+ .field public vignetteEnable:Z
+@@ -107,5 +119,9 @@
+     .line 23
+     iput v1, p0, Lcom/meicam/effect/sdk/SMsEffectParam;->intpFactor:F
+ 
++    const/high16 v1, 0x3f800000    # 1.0f
++
++    iput v1, p0, Lcom/meicam/effect/sdk/SMsEffectParam;->scale:F
++
+     return-void
+ .end method
