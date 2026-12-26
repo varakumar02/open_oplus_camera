@@ -1,0 +1,71 @@
+diff --git a/classes/com/oplus/camera/CameraManager$d.smali b/classes/com/oplus/camera/CameraManager$d.smali
+index 4d814c21b5570497cf4f21c89fe2aa8a0b8c5294..44fb14f230dde71ff7eaa67a5c9dec2b5935b458 100644
+--- a/classes/com/oplus/camera/CameraManager$d.smali
++++ b/classes/com/oplus/camera/CameraManager$d.smali
+@@ -12678,7 +12678,7 @@
+ 
+     .line 196
+     :cond_c3
+-    const-string v4, "com.android.camera.action.REVIEW"
++    const-string v4, "android.provider.action.REVIEW"
+ 
+     .line 197
+     .line 198
+diff --git a/classes/com/oplus/camera/CameraManager$f.smali b/classes/com/oplus/camera/CameraManager$f.smali
+index 845578b7f7ee29c7490b5fe0ad4e1124699f9208..95aa5593694ef6b86b7a11e543f5f0e6fee14b89 100644
+--- a/classes/com/oplus/camera/CameraManager$f.smali
++++ b/classes/com/oplus/camera/CameraManager$f.smali
+@@ -4185,7 +4185,7 @@
+ 
+     .line 462
+     :cond_1cd
+-    const-string v4, "com.android.camera.action.REVIEW"
++    const-string v4, "android.provider.action.REVIEW"
+ 
+     .line 463
+     .line 464
+diff --git a/classes12/com/oplus/camera/util/Util.smali b/classes12/com/oplus/camera/util/Util.smali
+index 7309d95fcebad7f010d8a65a2a5fd0a666d669bc..75921d6c20e4f12f6e1d64a342a0598aad2952ac 100644
+--- a/classes12/com/oplus/camera/util/Util.smali
++++ b/classes12/com/oplus/camera/util/Util.smali
+@@ -21264,26 +21264,8 @@
+     .locals 1
+ 
+     .line 1
+-    sget-object v0, Loi/a$a;->a:Loi/a;
+-
+-    .line 2
+-    .line 3
+-    iget-object v0, v0, Loi/a;->a:Loi/a$b;
++    const-string v0, "org.lineageos.glimpse"
+ 
+-    .line 4
+-    .line 5
+-    check-cast v0, Lz4/ee;
+-
+-    .line 6
+-    .line 7
+-    invoke-virtual {v0}, Lz4/ee;->a()Ljava/lang/String;
+-
+-    .line 8
+-    .line 9
+-    .line 10
+-    move-result-object v0
+-
+-    .line 11
+     return-object v0
+     .line 12
+     .line 13
+diff --git a/classes12/dj/m0.smali b/classes12/dj/m0.smali
+index 1c5559a4d8cb642b219288e6522de9dba47eda1e..2642c4d2ae933bd5c8ba62b964c729db98b1509d 100644
+--- a/classes12/dj/m0.smali
++++ b/classes12/dj/m0.smali
+@@ -20309,7 +20309,7 @@
+ 
+     .line 126
+     :cond_7d
+-    const-string v12, "com.android.camera.action.REVIEW"
++    const-string v12, "android.provider.action.REVIEW"
+ 
+     .line 127
+     .line 128
