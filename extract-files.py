@@ -4,9 +4,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import os
 import re
+import sys
 from pathlib import Path
 
+from extract_utils.fixups_blob import (
+    blob_fixup,
+    blob_fixups_user_type,
+)
 from extract_utils.fixups_lib import (
     lib_fixups,
     lib_fixups_user_type,
@@ -15,6 +21,10 @@ from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
 )
+
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), 'tools'))
+import smali_patch  # noqa: E402
 
 
 def lib_fixup_system_ext_suffix(lib: str, partition: str, *args, **kwargs):
@@ -32,9 +42,24 @@ lib_fixups: lib_fixups_user_type = {
     ): lib_fixup_system_ext_suffix,
 }
 
+
+def smali_patches(patch_dir: str) -> blob_fixup:
+    # The patch sets are git diffs over baksmali output, see tools/smali_patch.py.
+    def impl(ctx, file, file_path, *args, **kwargs):
+        smali_patch.apply(file_path, file_path, os.path.join(ctx.module_dir, patch_dir))
+
+    return blob_fixup().call(impl, need_tmp_dir=False)
+
+
+blob_fixups: blob_fixups_user_type = {
+    'system_ext/priv-app/OplusCamera/OplusCamera.apk': smali_patches('patches'),
+    'system_ext/framework/com.oplus.camera.unit.sdk.jar': smali_patches('patches-sdk'),
+}  # fmt: skip
+
 module = ExtractUtilsModule(
     'camera-blobs',
     'oplus',
+    blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     device_rel_path='vendor/oplus/camera',
 )

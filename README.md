@@ -15,13 +15,5 @@ the same name.
 
 ## Changes in the app
 
-They are already in the blobs and there are no patch files for them, so `extract-files.py` gives the
-app without them.
-
-- add the fields libMsEffectSdk reads to SMsEffectParam in the camera unit jar
-- allow real-time 120fps at every video size in OplusCamera.apk
-- drop the three Film filters from the camera unit jar
-- let any editor handle the thumbnail menu's Edit action
-- open the thumbnail in Glimpse from OplusCamera.apk
-- patch OplusCamera.apk for 1080p 120fps, resync from live device
-- record Ultra Night Video from the processed preview frames
+The changes are in `patches/` (camera app) and `patches-sdk/` (camera unit SDK). `extract-files.py` applies them to the
+stock files and writes the result to `vendor/oplus/camera-blobs`.
