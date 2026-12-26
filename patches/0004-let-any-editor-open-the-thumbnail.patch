@@ -1,0 +1,316 @@
+diff --git a/classes11/we/v1.smali b/classes11/we/v1.smali
+index 9582b06ae54c2a9f670a9f0ebb71dc2eb8fa55a8..06901efdf97d8c87eecacca0a9597e7b92e4d1dc 100644
+--- a/classes11/we/v1.smali
++++ b/classes11/we/v1.smali
+@@ -61,7 +61,7 @@
+     const/4 v5, 0x0
+ 
+     .line 11
+-    packed-switch v0, :pswitch_data_3be
++    packed-switch v0, :pswitch_data_3b6
+ 
+     .line 12
+     .line 13
+@@ -1198,7 +1198,7 @@
+ 
+     .line 554
+     .line 555
+-    goto/16 :goto_2c3
++    goto/16 :goto_2bc
+ 
+     .line 556
+     .line 557
+@@ -1231,7 +1231,7 @@
+ 
+     .line 570
+     .line 571
+-    goto/16 :goto_2c3
++    goto/16 :goto_2bc
+ 
+     .line 572
+     .line 573
+@@ -1254,22 +1254,8 @@
+     .line 581
+     .line 582
+     .line 583
+-    invoke-static {}, Loi/j0;->b()Loi/j0;
++    const/4 v0, 0x0
+ 
+-    .line 584
+-    .line 585
+-    .line 586
+-    move-result-object v0
+-
+-    .line 587
+-    invoke-virtual {v0}, Loi/j0;->a()Ljava/lang/String;
+-
+-    .line 588
+-    .line 589
+-    .line 590
+-    move-result-object v0
+-
+-    .line 591
+     invoke-virtual {v2, v0}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+ 
+     .line 592
+@@ -1412,7 +1398,7 @@
+ 
+     .line 666
+     .line 667
+-    if-eqz v3, :cond_29f
++    if-eqz v3, :cond_298
+ 
+     .line 668
+     .line 669
+@@ -1421,13 +1407,13 @@
+     .line 670
+     .line 671
+     .line 672
+-    :cond_29f
++    :cond_298
+     invoke-virtual {p0}, Lcom/oplus/camera/ui/menu/shareedit/ShareEditThumbMenu;->F()V
+ 
+     .line 673
+     .line 674
+     .line 675
+-    :try_start_2a2
++    :try_start_29b
+     invoke-virtual {v0, v2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+ 
+     .line 676
+@@ -1444,16 +1430,16 @@
+     .line 683
+     .line 684
+     invoke-virtual {v0, v1, v2}, Landroid/app/Activity;->overridePendingTransition(II)V
+-    :try_end_2ae
+-    .catchall {:try_start_2a2 .. :try_end_2ae} :catchall_2af
++    :try_end_2a7
++    .catchall {:try_start_29b .. :try_end_2a7} :catchall_2a8
+ 
+     .line 685
+     .line 686
+     .line 687
+-    goto :goto_2c3
++    goto :goto_2bc
+ 
+     .line 688
+-    :catchall_2af
++    :catchall_2a8
+     move-exception v0
+ 
+     .line 689
+@@ -1492,7 +1478,7 @@
+     .line 706
+     .line 707
+     .line 708
+-    :goto_2c3
++    :goto_2bc
+     iput-boolean v5, p0, Lcom/oplus/camera/ui/menu/shareedit/ShareEditThumbMenu;->F0:Z
+ 
+     .line 709
+@@ -1500,7 +1486,7 @@
+     return-void
+ 
+     .line 711
+-    :pswitch_2c6
++    :pswitch_2bf
+     iget-object p0, p0, Lwe/v1;->b:Ljava/lang/Object;
+ 
+     .line 712
+@@ -1525,7 +1511,7 @@
+     return-void
+ 
+     .line 723
+-    :pswitch_2d2
++    :pswitch_2cb
+     iget-object p0, p0, Lwe/v1;->b:Ljava/lang/Object;
+ 
+     .line 724
+@@ -1538,7 +1524,7 @@
+ 
+     .line 728
+     .line 729
+-    if-eqz p0, :cond_2dd
++    if-eqz p0, :cond_2d6
+ 
+     .line 730
+     .line 731
+@@ -1547,11 +1533,11 @@
+     .line 732
+     .line 733
+     .line 734
+-    :cond_2dd
++    :cond_2d6
+     return-void
+ 
+     .line 735
+-    :pswitch_2de
++    :pswitch_2d7
+     iget-object p0, p0, Lwe/v1;->b:Ljava/lang/Object;
+ 
+     .line 736
+@@ -1591,7 +1577,7 @@
+     move-result-object v1
+ 
+     .line 756
+-    if-eqz v1, :cond_303
++    if-eqz v1, :cond_2fc
+ 
+     .line 757
+     .line 758
+@@ -1621,11 +1607,11 @@
+     .line 770
+     .line 771
+     .line 772
+-    :cond_303
++    :cond_2fc
+     return-void
+ 
+     .line 773
+-    :pswitch_304
++    :pswitch_2fd
+     iget-object p0, p0, Lwe/v1;->b:Ljava/lang/Object;
+ 
+     .line 774
+@@ -1650,7 +1636,7 @@
+     return-void
+ 
+     .line 785
+-    :pswitch_310
++    :pswitch_309
+     iget-object p0, p0, Lwe/v1;->b:Ljava/lang/Object;
+ 
+     .line 786
+@@ -1675,7 +1661,7 @@
+     return-void
+ 
+     .line 797
+-    :pswitch_31c
++    :pswitch_315
+     iget-object p0, p0, Lwe/v1;->b:Ljava/lang/Object;
+ 
+     .line 798
+@@ -1708,7 +1694,7 @@
+     return-void
+ 
+     .line 813
+-    :pswitch_32c
++    :pswitch_325
+     iget-object p0, p0, Lwe/v1;->b:Ljava/lang/Object;
+ 
+     .line 814
+@@ -1733,14 +1719,14 @@
+     move-result v0
+ 
+     .line 825
+-    if-eqz v0, :cond_33b
++    if-eqz v0, :cond_334
+ 
+     .line 826
+     .line 827
+-    goto :goto_35f
++    goto :goto_358
+ 
+     .line 828
+-    :cond_33b
++    :cond_334
+     invoke-virtual {p0}, Lcom/oplus/camera/module/BaseMode;->V0()Z
+ 
+     .line 829
+@@ -1749,7 +1735,7 @@
+     move-result v0
+ 
+     .line 832
+-    if-eqz v0, :cond_344
++    if-eqz v0, :cond_33d
+ 
+     .line 833
+     .line 834
+@@ -1758,7 +1744,7 @@
+     .line 835
+     .line 836
+     .line 837
+-    :cond_344
++    :cond_33d
+     iget-object v0, p0, Lcom/oplus/camera/module/BaseMode;->a0:Lcom/oplus/camera/ui/CameraUIInterface;
+ 
+     .line 838
+@@ -1771,7 +1757,7 @@
+     move-result v0
+ 
+     .line 843
+-    if-nez v0, :cond_35f
++    if-nez v0, :cond_358
+ 
+     .line 844
+     .line 845
+@@ -1812,12 +1798,12 @@
+     .line 862
+     .line 863
+     .line 864
+-    :cond_35f
+-    :goto_35f
++    :cond_358
++    :goto_358
+     return-void
+ 
+     .line 865
+-    :pswitch_360
++    :pswitch_359
+     iget-object p0, p0, Lwe/v1;->b:Ljava/lang/Object;
+ 
+     .line 866
+@@ -1912,7 +1898,7 @@
+     const/4 v1, 0x4
+ 
+     .line 913
+-    if-ne v0, v1, :cond_3ac
++    if-ne v0, v1, :cond_3a5
+ 
+     .line 914
+     .line 915
+@@ -1966,11 +1952,11 @@
+     .line 939
+     .line 940
+     .line 941
+-    :cond_3ac
++    :cond_3a5
+     return-void
+ 
+     .line 942
+-    :pswitch_3ad
++    :pswitch_3a6
+     iget-object p0, p0, Lwe/v1;->b:Ljava/lang/Object;
+ 
+     .line 943
+@@ -2003,20 +1989,18 @@
+     return-void
+ 
+     .line 958
+-    nop
+-
+     .line 959
+-    :pswitch_data_3be
++    :pswitch_data_3b6
+     .packed-switch 0x0
+-        :pswitch_3ad
+-        :pswitch_360
+-        :pswitch_32c
+-        :pswitch_31c
+-        :pswitch_310
+-        :pswitch_304
+-        :pswitch_2de
+-        :pswitch_2d2
+-        :pswitch_2c6
++        :pswitch_3a6
++        :pswitch_359
++        :pswitch_325
++        :pswitch_315
++        :pswitch_309
++        :pswitch_2fd
++        :pswitch_2d7
++        :pswitch_2cb
++        :pswitch_2bf
+         :pswitch_21e
+         :pswitch_1a1
+         :pswitch_af
