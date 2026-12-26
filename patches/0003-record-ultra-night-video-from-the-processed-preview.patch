@@ -1,0 +1,175 @@
+diff --git a/classes12/com/oplus/camera/module/a.smali b/classes12/com/oplus/camera/module/a.smali
+index 60ad65306dae27858564b1d6ef9da6fb42868c7b..c69a64b81f8ff85a5bbaf1013ecdb9c56c408070 100644
+--- a/classes12/com/oplus/camera/module/a.smali
++++ b/classes12/com/oplus/camera/module/a.smali
+@@ -24977,7 +24977,7 @@
+     move-result v0
+ 
+     .line 5
+-    if-eqz v0, :cond_76
++    if-eqz v0, :cond_7c
+ 
+     .line 6
+     .line 7
+@@ -24992,7 +24992,13 @@
+     const/4 v1, 0x1
+ 
+     .line 12
+-    if-nez v0, :cond_77
++    if-nez v0, :cond_7d
++
++    invoke-virtual {p0}, Lcom/oplus/camera/module/a;->n9()Z
++
++    move-result v0
++
++    if-nez v0, :cond_7d
+ 
+     .line 13
+     .line 14
+@@ -25004,7 +25010,7 @@
+     move-result v0
+ 
+     .line 18
+-    if-nez v0, :cond_77
++    if-nez v0, :cond_7d
+ 
+     .line 19
+     .line 20
+@@ -25016,7 +25022,7 @@
+     move-result v0
+ 
+     .line 24
+-    if-nez v0, :cond_77
++    if-nez v0, :cond_7d
+ 
+     .line 25
+     .line 26
+@@ -25028,7 +25034,7 @@
+     move-result v0
+ 
+     .line 30
+-    if-nez v0, :cond_77
++    if-nez v0, :cond_7d
+ 
+     .line 31
+     .line 32
+@@ -25040,7 +25046,7 @@
+     move-result v0
+ 
+     .line 36
+-    if-nez v0, :cond_77
++    if-nez v0, :cond_7d
+ 
+     .line 37
+     .line 38
+@@ -25052,7 +25058,7 @@
+     move-result v0
+ 
+     .line 42
+-    if-nez v0, :cond_77
++    if-nez v0, :cond_7d
+ 
+     .line 43
+     .line 44
+@@ -25068,7 +25074,7 @@
+     move-result v0
+ 
+     .line 50
+-    if-nez v0, :cond_77
++    if-nez v0, :cond_7d
+ 
+     .line 51
+     .line 52
+@@ -25092,7 +25098,7 @@
+     move-result v0
+ 
+     .line 62
+-    if-eqz v0, :cond_5b
++    if-eqz v0, :cond_61
+ 
+     .line 63
+     .line 64
+@@ -25108,7 +25114,7 @@
+     move-result v0
+ 
+     .line 70
+-    if-nez v0, :cond_77
++    if-nez v0, :cond_7d
+ 
+     .line 71
+     .line 72
+@@ -25120,7 +25126,7 @@
+     move-result v0
+ 
+     .line 76
+-    if-eqz v0, :cond_5b
++    if-eqz v0, :cond_61
+ 
+     .line 77
+     .line 78
+@@ -25148,11 +25154,11 @@
+     move-result v0
+ 
+     .line 90
+-    if-nez v0, :cond_77
++    if-nez v0, :cond_7d
+ 
+     .line 91
+     .line 92
+-    :cond_5b
++    :cond_61
+     invoke-virtual {p0}, Lcom/oplus/camera/module/BaseMode;->isFrontCamera()Z
+ 
+     .line 93
+@@ -25161,7 +25167,7 @@
+     move-result v0
+ 
+     .line 96
+-    if-eqz v0, :cond_76
++    if-eqz v0, :cond_7c
+ 
+     .line 97
+     .line 98
+@@ -25177,7 +25183,7 @@
+     move-result v0
+ 
+     .line 104
+-    if-eqz v0, :cond_76
++    if-eqz v0, :cond_7c
+ 
+     .line 105
+     .line 106
+@@ -25189,7 +25195,7 @@
+     move-result v0
+ 
+     .line 110
+-    if-nez v0, :cond_76
++    if-nez v0, :cond_7c
+ 
+     .line 111
+     .line 112
+@@ -25201,19 +25207,19 @@
+     move-result p0
+ 
+     .line 116
+-    if-nez p0, :cond_76
++    if-nez p0, :cond_7c
+ 
+     .line 117
+     .line 118
+-    goto :goto_77
++    goto :goto_7d
+ 
+     .line 119
+-    :cond_76
++    :cond_7c
+     const/4 v1, 0x0
+ 
+     .line 120
+-    :cond_77
+-    :goto_77
++    :cond_7d
++    :goto_7d
+     return v1
+ .end method
+ 
