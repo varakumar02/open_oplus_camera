@@ -1,0 +1,1570 @@
+diff --git a/classes/com/oplus/camera/CameraManager$c.smali b/classes/com/oplus/camera/CameraManager$c.smali
+index f1f4c72f1b59da0700143cfcada21422878a6369..993c03b167e501fd0acc495bb4f9d725108d2ab3 100644
+--- a/classes/com/oplus/camera/CameraManager$c.smali
++++ b/classes/com/oplus/camera/CameraManager$c.smali
+@@ -1733,13 +1733,11 @@
+ 
+     .line 33
+     .line 34
+-    invoke-static {}, Lcom/oplus/camera/util/Util;->z()Ljava/lang/String;
++    const-string v5, "org.lineageos.glimpse"
+ 
+     .line 35
+     .line 36
+     .line 37
+-    move-result-object v5
+-
+     .line 38
+     invoke-static {v3, v5}, Lcom/oplus/camera/util/Util;->l0(Landroid/app/Activity;Ljava/lang/String;)Z
+ 
+@@ -1749,7 +1747,7 @@
+     move-result v3
+ 
+     .line 42
+-    if-nez v3, :cond_33
++    if-nez v3, :cond_31
+ 
+     .line 43
+     .line 44
+@@ -1765,12 +1763,12 @@
+ 
+     .line 49
+     .line 50
+-    if-eqz v3, :cond_10b
++    if-eqz v3, :cond_107
+ 
+     .line 51
+     .line 52
+-    :cond_33
+-    :try_start_33
++    :cond_31
++    :try_start_31
+     const-string v3, "tempBitmap"
+ 
+     .line 53
+@@ -1784,7 +1782,7 @@
+     .line 57
+     .line 58
+     .line 59
+-    if-nez p2, :cond_46
++    if-nez p2, :cond_44
+ 
+     .line 60
+     .line 61
+@@ -1797,19 +1795,19 @@
+     .line 64
+     .line 65
+     .line 66
+-    goto/16 :goto_10b
++    goto/16 :goto_107
+ 
+     .line 67
+     .line 68
+-    :catch_43
++    :catch_41
+     move-exception p1
+ 
+     .line 69
+-    goto/16 :goto_f7
++    goto/16 :goto_f3
+ 
+     .line 70
+     .line 71
+-    :cond_46
++    :cond_44
+     iget-object v6, v0, Lcom/oplus/camera/helper/GalleryHelper;->h:Lcom/oplus/camera/helper/GalleryHelper$CameraTansBitmapBinder;
+ 
+     .line 72
+@@ -1872,7 +1870,7 @@
+ 
+     .line 102
+     .line 103
+-    if-eqz v3, :cond_6b
++    if-eqz v3, :cond_69
+ 
+     .line 104
+     .line 105
+@@ -1880,15 +1878,15 @@
+ 
+     .line 106
+     .line 107
+-    goto :goto_6d
++    goto :goto_6b
+ 
+     .line 108
+-    :cond_6b
+-    const-string v3, "com.android.camera.action.REVIEW"
++    :cond_69
++    const-string v3, "android.provider.action.REVIEW"
+ 
+     .line 109
+     .line 110
+-    :goto_6d
++    :goto_6b
+     invoke-direct {p2, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+ 
+     .line 111
+@@ -1965,7 +1963,7 @@
+     move-result p1
+ 
+     .line 150
+-    if-nez p1, :cond_a9
++    if-nez p1, :cond_a7
+ 
+     .line 151
+     .line 152
+@@ -2003,7 +2001,7 @@
+     .line 168
+     .line 169
+     .line 170
+-    :cond_a9
++    :cond_a7
+     invoke-virtual {p2, v5}, Landroid/content/Intent;->putExtras(Landroid/os/Bundle;)Landroid/content/Intent;
+ 
+     .line 171
+@@ -2017,13 +2015,11 @@
+     move-result-object p1
+ 
+     .line 177
+-    invoke-virtual {p1}, Loi/j0;->a()Ljava/lang/String;
++    const-string p1, "org.lineageos.glimpse"
+ 
+     .line 178
+     .line 179
+     .line 180
+-    move-result-object p1
+-
+     .line 181
+     invoke-virtual {p2, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+ 
+@@ -2135,7 +2131,7 @@
+ 
+     .line 238
+     .line 239
+-    if-eqz v2, :cond_f5
++    if-eqz v2, :cond_f1
+ 
+     .line 240
+     .line 241
+@@ -2144,20 +2140,20 @@
+     .line 242
+     .line 243
+     invoke-virtual {p1, v8}, Lcom/oplus/camera/entry/m;->I(Z)V
+-    :try_end_f5
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_33 .. :try_end_f5} :catch_43
++    :try_end_f1
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_31 .. :try_end_f1} :catch_41
+ 
+     .line 244
+     .line 245
+     .line 246
+-    :cond_f5
++    :cond_f1
+     move v1, v8
+ 
+     .line 247
+-    goto :goto_10b
++    goto :goto_107
+ 
+     .line 248
+-    :goto_f7
++    :goto_f3
+     const-string p2, "startGallery, Exception: ActivityNotFoundException."
+ 
+     .line 249
+@@ -2194,8 +2190,8 @@
+     .line 266
+     .line 267
+     .line 268
+-    :cond_10b
+-    :goto_10b
++    :cond_107
++    :goto_107
+     iput-boolean v1, p0, Lcom/oplus/camera/CameraManager;->m0:Z
+ 
+     .line 269
+diff --git a/classes12/com/oplus/camera/helper/GalleryHelper.smali b/classes12/com/oplus/camera/helper/GalleryHelper.smali
+index 59c4d1c1784899bd91fcbb58cf7740692c0336f6..5f31fb51c5533a6cf2b74b447e92f4b3053df5c3 100644
+--- a/classes12/com/oplus/camera/helper/GalleryHelper.smali
++++ b/classes12/com/oplus/camera/helper/GalleryHelper.smali
+@@ -2284,9 +2284,7 @@
+     invoke-static {v10, v1}, Lq6/a;->c(Ljava/lang/String;Ljava/util/function/Supplier;)V
+ 
+     .line 2
+-    invoke-static {}, Lcom/oplus/camera/util/Util;->z()Ljava/lang/String;
+-
+-    move-result-object v1
++    const-string v1, "org.lineageos.glimpse"
+ 
+     iget-object v2, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+@@ -2297,7 +2295,7 @@
+ 
+     const/4 v11, 0x0
+ 
+-    if-nez v2, :cond_28
++    if-nez v2, :cond_26
+ 
+     invoke-static {}, Loi/j0;->b()Loi/j0;
+ 
+@@ -2307,12 +2305,12 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_808
++    if-eqz v2, :cond_802
+ 
+-    :cond_28
++    :cond_26
+     const/4 v12, 0x1
+ 
+-    :try_start_29
++    :try_start_27
+     iget-object v2, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+     .line 4
+@@ -2320,7 +2318,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_41
++    if-eqz v2, :cond_3f
+ 
+     iget-object v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+@@ -2331,24 +2329,24 @@
+     .line 5
+     invoke-static {v0, v3, v1, v2}, Loi/d0;->b(Landroid/app/Activity;ILjava/lang/String;Ljava/lang/String;)V
+ 
+-    goto/16 :goto_808
++    goto/16 :goto_802
+ 
+-    :catch_3d
++    :catch_3b
+     move-exception v0
+ 
+     move v1, v11
+ 
+-    goto/16 :goto_7f0
++    goto/16 :goto_7ea
+ 
+     .line 6
+-    :cond_41
++    :cond_3f
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->r()Landroid/graphics/Bitmap;
+ 
+     move-result-object v1
+ 
+     const/16 v2, 0x16
+ 
+-    if-nez v1, :cond_71
++    if-nez v1, :cond_6f
+ 
+     .line 7
+     new-instance v3, Lxc/e;
+@@ -2368,13 +2366,13 @@
+ 
+     move-result v3
+ 
+-    if-eqz v3, :cond_71
++    if-eqz v3, :cond_6f
+ 
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->u()Landroid/graphics/Bitmap;
+ 
+     move-result-object v3
+ 
+-    if-eqz v3, :cond_71
++    if-eqz v3, :cond_6f
+ 
+     .line 9
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->u()Landroid/graphics/Bitmap;
+@@ -2390,87 +2388,87 @@
+ 
+     invoke-static {v10, v3}, Lq6/a;->c(Ljava/lang/String;Ljava/util/function/Supplier;)V
+ 
+-    :cond_71
++    :cond_6f
+     iget-object v3, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+     .line 11
+     invoke-static {v3}, Lcom/oplus/camera/util/Util;->e0(Landroid/content/Context;)Z
+ 
+     move-result v3
+-    :try_end_77
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_29 .. :try_end_77} :catch_3d
++    :try_end_75
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_27 .. :try_end_75} :catch_3b
+ 
+     const-string v4, "quickBitmap"
+ 
+-    if-eqz v3, :cond_96
++    if-eqz v3, :cond_94
+ 
+-    if-nez v1, :cond_82
++    if-nez v1, :cond_80
+ 
+-    :try_start_7d
++    :try_start_7b
+     const-string v3, "temp bitmap use quick bitmap binder key to prevent gallery blurring temp bitmap."
+ 
+     .line 12
+     invoke-static {v10, v3}, Lq6/a;->q(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    :cond_82
+-    if-eqz v1, :cond_86
++    :cond_80
++    if-eqz v1, :cond_84
+ 
+-    :goto_84
++    :goto_82
+     move-object v3, v4
+ 
+-    goto :goto_a3
++    goto :goto_a1
+ 
+     .line 13
+-    :cond_86
++    :cond_84
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->u()Landroid/graphics/Bitmap;
+ 
+     move-result-object v1
+ 
+-    if-eqz v1, :cond_91
++    if-eqz v1, :cond_8f
+ 
+     .line 14
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->u()Landroid/graphics/Bitmap;
+ 
+     move-result-object v1
+ 
+-    goto :goto_84
++    goto :goto_82
+ 
+     .line 15
+-    :cond_91
++    :cond_8f
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->e()Landroid/graphics/Bitmap;
+ 
+     move-result-object v1
+ 
+-    goto :goto_84
++    goto :goto_82
+ 
+-    :cond_96
+-    if-eqz v1, :cond_9a
++    :cond_94
++    if-eqz v1, :cond_98
+ 
+     move-object v3, v4
+ 
+-    goto :goto_9c
++    goto :goto_9a
+ 
+-    :cond_9a
++    :cond_98
+     const-string v3, "tempBitmap"
+ 
+-    :goto_9c
+-    if-eqz v1, :cond_9f
++    :goto_9a
++    if-eqz v1, :cond_9d
+ 
+-    goto :goto_a3
++    goto :goto_a1
+ 
+     .line 16
+-    :cond_9f
++    :cond_9d
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->e()Landroid/graphics/Bitmap;
+ 
+     move-result-object v1
+ 
+     .line 17
+-    :goto_a3
++    :goto_a1
+     new-instance v5, Landroid/os/Bundle;
+ 
+     invoke-direct {v5}, Landroid/os/Bundle;-><init>()V
+ 
+-    if-nez v1, :cond_b0
++    if-nez v1, :cond_ae
+ 
+     const-string v0, "startGallery, the bitmap is null."
+ 
+@@ -2479,7 +2477,7 @@
+ 
+     return v11
+ 
+-    :cond_b0
++    :cond_ae
+     iget-object v6, v7, Lcom/oplus/camera/helper/GalleryHelper;->h:Lcom/oplus/camera/helper/GalleryHelper$CameraTansBitmapBinder;
+ 
+     .line 19
+@@ -2537,7 +2535,7 @@
+ 
+     move-result v3
+ 
+-    if-eqz v3, :cond_10c
++    if-eqz v3, :cond_10a
+ 
+     iget-object v5, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+@@ -2546,20 +2544,20 @@
+ 
+     const/4 v15, -0x1
+ 
+-    if-ne v15, v6, :cond_f2
++    if-ne v15, v6, :cond_f0
+ 
+     .line 29
+     invoke-static {v5}, Lcom/oplus/camera/util/Util;->Q(Landroid/content/Context;)V
+ 
+     .line 30
+-    :cond_f2
++    :cond_f0
+     sget-boolean v5, Lcom/oplus/camera/util/Util;->u:Z
+ 
+-    if-nez v5, :cond_10c
++    if-nez v5, :cond_10a
+ 
+     iget-boolean v5, v7, Lcom/oplus/camera/helper/GalleryHelper;->l:Z
+ 
+-    if-eqz v5, :cond_10c
++    if-eqz v5, :cond_10a
+ 
+     iget-object v5, v7, Lcom/oplus/camera/helper/GalleryHelper;->g:Lcom/oplus/camera/a;
+ 
+@@ -2568,55 +2566,55 @@
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_10a
++    if-eqz v5, :cond_108
+ 
+     iget-object v5, v7, Lcom/oplus/camera/helper/GalleryHelper;->g:Lcom/oplus/camera/a;
+ 
+     invoke-interface {v5}, Lcom/oplus/camera/a;->z3()Z
+ 
+     move-result v5
+-    :try_end_108
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_7d .. :try_end_108} :catch_3d
++    :try_end_106
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_7b .. :try_end_106} :catch_3b
+ 
+-    if-eqz v5, :cond_10c
++    if-eqz v5, :cond_10a
+ 
+-    :cond_10a
++    :cond_108
+     move v15, v12
+ 
+-    goto :goto_10d
++    goto :goto_10b
+ 
+-    :cond_10c
++    :cond_10a
+     move v15, v11
+ 
+-    :goto_10d
++    :goto_10b
+     const/16 v5, 0x1e
+ 
+-    :try_start_10f
++    :try_start_10d
+     sget v6, Landroid/os/Build$VERSION;->SDK_INT:I
+-    :try_end_111
+-    .catchall {:try_start_10f .. :try_end_111} :catchall_115
++    :try_end_10f
++    .catchall {:try_start_10d .. :try_end_10f} :catchall_113
+ 
+-    if-ne v6, v5, :cond_11c
++    if-ne v6, v5, :cond_11a
+ 
+     move v6, v12
+ 
+-    goto :goto_11d
++    goto :goto_11b
+ 
+-    :catchall_115
+-    :try_start_115
++    :catchall_113
++    :try_start_113
+     const-string v6, "Util"
+ 
+     const-string v2, "isAndroidRMigrationAvailable, fail to check system property"
+ 
+     .line 32
+     invoke-static {v6, v2}, Lq6/a;->f(Ljava/lang/String;Ljava/lang/String;)V
+-    :try_end_11c
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_115 .. :try_end_11c} :catch_3d
++    :try_end_11a
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_113 .. :try_end_11a} :catch_3b
+ 
+-    :cond_11c
++    :cond_11a
+     move v6, v11
+ 
+-    :goto_11d
++    :goto_11b
+     const-string v2, "ThumbnailBarExitAnimationDuration"
+ 
+     const-string v11, "ThumbnailBarCornerY"
+@@ -2637,10 +2635,10 @@
+ 
+     const/16 v0, 0x5a
+ 
+-    if-eqz v6, :cond_252
++    if-eqz v6, :cond_250
+ 
+     .line 33
+-    :try_start_133
++    :try_start_131
+     invoke-static {}, Lcom/oplus/camera/common/utils/DeviceUtil;->t()V
+ 
+     const-string v3, "com.google.android.apps.photos.intent.action.LAUNCH_GALLERY"
+@@ -2684,19 +2682,19 @@
+ 
+     const/4 v6, 0x0
+ 
+-    :goto_15e
++    :goto_15c
+     const-wide/32 v19, 0xc8000
+ 
+     const/16 v8, 0x1e
+ 
+-    if-lt v3, v8, :cond_179
++    if-lt v3, v8, :cond_177
+ 
+     .line 39
+     invoke-static {v3, v1}, Lcom/oplus/camera/util/Util;->h(ILandroid/graphics/Bitmap;)[B
+ 
+     move-result-object v6
+ 
+-    if-eqz v6, :cond_176
++    if-eqz v6, :cond_174
+ 
+     .line 40
+     array-length v4, v6
+@@ -2705,36 +2703,36 @@
+ 
+     cmp-long v12, v4, v19
+ 
+-    if-gtz v12, :cond_176
++    if-gtz v12, :cond_174
+ 
+-    goto :goto_179
++    goto :goto_177
+ 
+-    :catch_172
++    :catch_170
+     move-exception v0
+ 
+     const/4 v1, 0x0
+ 
+-    goto/16 :goto_7f0
++    goto/16 :goto_7ea
+ 
+-    :cond_176
++    :cond_174
+     add-int/lit8 v3, v3, -0x14
+ 
+-    goto :goto_15e
++    goto :goto_15c
+ 
+-    :cond_179
+-    :goto_179
+-    if-eqz v6, :cond_184
++    :cond_177
++    :goto_177
++    if-eqz v6, :cond_182
+ 
+     cmp-long v1, v4, v19
+ 
+-    if-gtz v1, :cond_184
++    if-gtz v1, :cond_182
+ 
+     const-string v1, "SharedElementThumb"
+ 
+     .line 41
+     invoke-virtual {v13, v1, v6}, Landroid/content/Intent;->putExtra(Ljava/lang/String;[B)Landroid/content/Intent;
+ 
+-    :cond_184
++    :cond_182
+     const-string v1, "StartMediaId"
+ 
+     .line 42
+@@ -2810,7 +2808,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_1fd
++    if-eqz v1, :cond_1fb
+ 
+     const/high16 v1, 0x10000
+ 
+@@ -2831,7 +2829,7 @@
+ 
+     move-result v0
+ 
+-    if-lt v0, v1, :cond_24a
++    if-lt v0, v1, :cond_248
+ 
+     const-string v0, "SpecialModeSavedMedia"
+ 
+@@ -2857,19 +2855,19 @@
+ 
+     invoke-static {v10, v0}, Lq6/a;->c(Ljava/lang/String;Ljava/util/function/Supplier;)V
+ 
+-    goto :goto_24a
++    goto :goto_248
+ 
+-    :cond_1fd
++    :cond_1fb
+     iget-object v1, v7, Lcom/oplus/camera/helper/GalleryHelper;->i:Ldh/r;
+ 
+-    if-eqz v1, :cond_23f
++    if-eqz v1, :cond_23d
+ 
+     .line 52
+     invoke-virtual {v1}, Ldh/r;->K0()Lcom/oplus/camera/ui/control/CameraControlUI;
+ 
+     move-result-object v1
+ 
+-    if-eqz v1, :cond_23f
++    if-eqz v1, :cond_23d
+ 
+     iget-object v1, v7, Lcom/oplus/camera/helper/GalleryHelper;->i:Ldh/r;
+ 
+@@ -2882,7 +2880,7 @@
+ 
+     move-result-object v1
+ 
+-    if-eqz v1, :cond_23f
++    if-eqz v1, :cond_23d
+ 
+     .line 54
+     new-instance v3, Landroid/graphics/Rect;
+@@ -2937,7 +2935,7 @@
+     invoke-virtual {v13, v1, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+ 
+     .line 62
+-    :cond_23f
++    :cond_23d
+     invoke-virtual {v13, v9, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+ 
+     .line 63
+@@ -2948,18 +2946,18 @@
+     .line 64
+     invoke-virtual {v13, v2, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;J)Landroid/content/Intent;
+ 
+-    :cond_24a
+-    :goto_24a
++    :cond_248
++    :goto_248
+     move-object/from16 v9, p2
+ 
+     move/from16 v29, v15
+ 
+     move-object/from16 v8, v17
+ 
+-    goto/16 :goto_73b
++    goto/16 :goto_735
+ 
+     .line 65
+-    :cond_252
++    :cond_250
+     invoke-static {}, Loi/j0;->b()Loi/j0;
+ 
+     move-result-object v1
+@@ -2967,17 +2965,17 @@
+     .line 66
+     iget-boolean v1, v1, Loi/j0;->a:Z
+ 
+-    if-eqz v1, :cond_25d
++    if-eqz v1, :cond_25b
+ 
+     const-string v1, "android.intent.action.VIEW"
+ 
+-    goto :goto_25f
++    goto :goto_25d
+ 
+-    :cond_25d
+-    const-string v1, "com.android.camera.action.REVIEW"
++    :cond_25b
++    const-string v1, "android.provider.action.REVIEW"
+ 
+     .line 67
+-    :goto_25f
++    :goto_25d
+     invoke-virtual {v13, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+ 
+     .line 68
+@@ -3005,7 +3003,7 @@
+ 
+     invoke-virtual {v13, v12, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+ 
+-    if-eqz v3, :cond_70a
++    if-eqz v3, :cond_706
+ 
+     .line 71
+     invoke-static {}, Ll5/g;->a()Ll5/g;
+@@ -3027,8 +3025,8 @@
+     invoke-static {}, Lcom/oplus/camera/common/utils/DeviceUtil;->p()Z
+ 
+     move-result v1
+-    :try_end_28e
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_133 .. :try_end_28e} :catch_172
++    :try_end_28c
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_131 .. :try_end_28c} :catch_170
+ 
+     const-string v3, "ThumbnailRectOrientation270"
+ 
+@@ -3036,14 +3034,14 @@
+ 
+     const-string v6, "ThumbnailRect"
+ 
+-    if-nez v1, :cond_353
++    if-nez v1, :cond_351
+ 
+-    :try_start_296
++    :try_start_294
+     invoke-static {}, Lcom/oplus/camera/common/utils/DeviceUtil;->A()Z
+ 
+     move-result v1
+ 
+-    if-nez v1, :cond_353
++    if-nez v1, :cond_351
+ 
+     .line 74
+     new-instance v1, Landroid/graphics/Rect;
+@@ -3062,30 +3060,30 @@
+ 
+     invoke-direct {v4}, Landroid/graphics/Rect;-><init>()V
+ 
+-    if-eqz v8, :cond_2b5
++    if-eqz v8, :cond_2b3
+ 
+     .line 77
+     invoke-static {}, Lcom/oplus/camera/common/utils/DeviceUtil;->C()Z
+ 
+     move-result v20
+ 
+-    if-eqz v20, :cond_2bc
++    if-eqz v20, :cond_2ba
+ 
+-    :cond_2b5
++    :cond_2b3
+     move/from16 v20, v8
+ 
+     move-object/from16 v28, v14
+ 
+     move/from16 v29, v15
+ 
+-    goto :goto_316
++    goto :goto_314
+ 
+-    :cond_2bc
++    :cond_2ba
+     move-object/from16 v28, v14
+ 
+     const/16 v14, 0x5a
+ 
+-    if-ne v14, v8, :cond_2ec
++    if-ne v14, v8, :cond_2ea
+ 
+     .line 78
+     invoke-virtual {v0, v12}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
+@@ -3132,9 +3130,9 @@
+ 
+     invoke-virtual {v1, v8}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
+ 
+-    goto :goto_33b
++    goto :goto_339
+ 
+-    :cond_2ec
++    :cond_2ea
+     move/from16 v20, v8
+ 
+     move/from16 v29, v15
+@@ -3180,10 +3178,10 @@
+ 
+     invoke-virtual {v0, v8}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
+ 
+-    goto :goto_33b
++    goto :goto_339
+ 
+     .line 92
+-    :goto_316
++    :goto_314
+     invoke-virtual {v1, v12}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
+ 
+     .line 93
+@@ -3225,7 +3223,7 @@
+     invoke-virtual {v4, v8}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
+ 
+     .line 99
+-    :goto_33b
++    :goto_339
+     invoke-virtual {v13, v6, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+ 
+     .line 100
+@@ -3247,9 +3245,9 @@
+ 
+     move-object/from16 v21, v11
+ 
+-    goto/16 :goto_454
++    goto/16 :goto_452
+ 
+-    :cond_353
++    :cond_351
+     move-object/from16 v19, v4
+ 
+     move/from16 v20, v8
+@@ -3263,7 +3261,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_44d
++    if-eqz v0, :cond_44b
+ 
+     .line 104
+     new-instance v0, Landroid/graphics/Rect;
+@@ -3274,7 +3272,7 @@
+ 
+     const/4 v4, 0x1
+ 
+-    if-eq v4, v1, :cond_378
++    if-eq v4, v1, :cond_376
+ 
+     iget-object v1, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+@@ -3288,9 +3286,9 @@
+ 
+     move-result v1
+ 
+-    goto :goto_385
++    goto :goto_383
+ 
+-    :cond_378
++    :cond_376
+     iget-object v1, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+     .line 105
+@@ -3304,7 +3302,7 @@
+ 
+     move-result v1
+ 
+-    :goto_385
++    :goto_383
+     iget-object v4, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+     .line 106
+@@ -3325,7 +3323,7 @@
+ 
+     const/4 v14, 0x1
+ 
+-    if-eq v14, v8, :cond_3a7
++    if-eq v14, v8, :cond_3a5
+ 
+     iget-object v8, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+@@ -3339,9 +3337,9 @@
+ 
+     move-result v8
+ 
+-    goto :goto_3b4
++    goto :goto_3b2
+ 
+-    :cond_3a7
++    :cond_3a5
+     iget-object v8, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+     .line 108
+@@ -3355,7 +3353,7 @@
+ 
+     move-result v8
+ 
+-    :goto_3b4
++    :goto_3b2
+     iget-object v14, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+     .line 109
+@@ -3505,9 +3503,9 @@
+ 
+     invoke-static {v10, v2}, Lq6/a;->c(Ljava/lang/String;Ljava/util/function/Supplier;)V
+ 
+-    goto :goto_454
++    goto :goto_452
+ 
+-    :cond_44d
++    :cond_44b
+     move-object/from16 v23, v2
+ 
+     move-object/from16 v21, v11
+@@ -3515,7 +3513,7 @@
+     .line 122
+     invoke-virtual {v13, v6, v12}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+ 
+-    :goto_454
++    :goto_452
+     const-string v0, "movie"
+ 
+     iget-object v1, v7, Lcom/oplus/camera/helper/GalleryHelper;->e:Lwe/u1;
+@@ -3535,7 +3533,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_481
++    if-eqz v0, :cond_47f
+ 
+     iget-object v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+@@ -3561,9 +3559,9 @@
+ 
+     move-result v1
+ 
+-    goto :goto_498
++    goto :goto_496
+ 
+-    :cond_481
++    :cond_47f
+     iget-object v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+     .line 126
+@@ -3589,7 +3587,7 @@
+     move-result v1
+ 
+     .line 128
+-    :goto_498
++    :goto_496
+     invoke-virtual {v13, v9, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+ 
+     move-object/from16 v0, v21
+@@ -3648,14 +3646,14 @@
+     .line 136
+     invoke-virtual {v0, v12}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
+ 
+-    if-eqz v11, :cond_701
++    if-eqz v11, :cond_6fd
+ 
+     .line 137
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->r()Landroid/graphics/Bitmap;
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_4e7
++    if-eqz v0, :cond_4e5
+ 
+     const/4 v1, 0x1
+ 
+@@ -3669,36 +3667,36 @@
+ 
+     const-string v1, "Quick bitmap"
+ 
+-    :goto_4e4
++    :goto_4e2
+     move-object v8, v1
+ 
+     const/4 v9, 0x1
+ 
+-    goto :goto_512
++    goto :goto_510
+ 
+     .line 140
+-    :cond_4e7
++    :cond_4e5
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->u()Landroid/graphics/Bitmap;
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_507
++    if-eqz v0, :cond_505
+ 
+     .line 141
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->w()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_4f8
++    if-eqz v0, :cond_4f6
+ 
+     .line 142
+     invoke-static/range {v18 .. v18}, Lcom/oplus/camera/performance/statistics/ThumbnailClickPerformance;->f(I)V
+ 
+     const/4 v0, 0x0
+ 
+-    goto :goto_4fd
++    goto :goto_4fb
+ 
+-    :cond_4f8
++    :cond_4f6
+     const/4 v1, 0x1
+ 
+     .line 143
+@@ -3707,7 +3705,7 @@
+     const/4 v0, 0x1
+ 
+     .line 144
+-    :goto_4fd
++    :goto_4fb
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->u()Landroid/graphics/Bitmap;
+ 
+     move-result-object v1
+@@ -3720,9 +3718,9 @@
+ 
+     move-object v8, v2
+ 
+-    goto :goto_512
++    goto :goto_510
+ 
+-    :cond_507
++    :cond_505
+     const/4 v1, 0x0
+ 
+     .line 145
+@@ -3735,22 +3733,22 @@
+ 
+     const-string v1, "Temp bitmap"
+ 
+-    goto :goto_4e4
++    goto :goto_4e2
+ 
+     .line 147
+-    :goto_512
++    :goto_510
+     invoke-virtual/range {p0 .. p0}, Lcom/oplus/camera/helper/GalleryHelper;->j()Z
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_51c
++    if-eqz v1, :cond_51a
+ 
+     .line 148
+     invoke-virtual {v7, v0}, Lcom/oplus/camera/helper/GalleryHelper;->b(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+ 
+     move-result-object v0
+ 
+-    :cond_51c
++    :cond_51a
+     move-object/from16 v14, v28
+ 
+     .line 149
+@@ -3771,7 +3769,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_53e
++    if-eqz v2, :cond_53c
+ 
+     .line 153
+     invoke-static {}, Lcom/oplus/camera/common/utils/DeviceUtil;->getScreenHeight()I
+@@ -3786,10 +3784,10 @@
+ 
+     invoke-virtual {v1, v4, v4, v2, v3}, Landroid/graphics/Rect;->set(IIII)V
+ 
+-    goto :goto_54a
++    goto :goto_548
+ 
+     .line 154
+-    :cond_53e
++    :cond_53c
+     invoke-static {}, Lcom/oplus/camera/common/utils/DeviceUtil;->getScreenWidth()I
+ 
+     move-result v2
+@@ -3803,7 +3801,7 @@
+     invoke-virtual {v1, v4, v4, v2, v3}, Landroid/graphics/Rect;->set(IIII)V
+ 
+     .line 155
+-    :goto_54a
++    :goto_548
+     new-instance v6, La6/v0;
+ 
+     new-instance v2, Landroid/graphics/drawable/BitmapDrawable;
+@@ -3850,7 +3848,7 @@
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_59f
++    if-nez v0, :cond_59d
+ 
+     .line 162
+     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+@@ -3894,9 +3892,9 @@
+ 
+     move-object/from16 v8, p5
+ 
+-    goto/16 :goto_61a
++    goto/16 :goto_618
+ 
+-    :cond_59f
++    :cond_59d
+     move-object/from16 p5, v8
+ 
+     move/from16 v16, v9
+@@ -3928,7 +3926,7 @@
+ 
+     invoke-static {v10, v3}, Lq6/a;->c(Ljava/lang/String;Ljava/util/function/Supplier;)V
+ 
+-    if-eqz v2, :cond_611
++    if-eqz v2, :cond_60f
+ 
+     .line 167
+     new-instance v2, Landroid/os/ConditionVariable;
+@@ -3969,7 +3967,7 @@
+ 
+     aget-object v3, v4, v2
+ 
+-    if-eqz v3, :cond_611
++    if-eqz v3, :cond_60f
+ 
+     .line 172
+     invoke-static/range {v18 .. v18}, Lcom/oplus/camera/performance/statistics/ThumbnailClickPerformance;->f(I)V
+@@ -4012,31 +4010,31 @@
+ 
+     const/4 v2, 0x0
+ 
+-    goto :goto_615
++    goto :goto_613
+ 
+-    :cond_611
++    :cond_60f
+     move-object/from16 v8, p5
+ 
+     move/from16 v2, v16
+ 
+     .line 177
+-    :goto_615
++    :goto_613
+     invoke-virtual {v13, v14, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+ 
+     move/from16 v16, v2
+ 
+-    :goto_61a
++    :goto_618
+     iget-object v2, v7, Lcom/oplus/camera/helper/GalleryHelper;->s:Lcom/oplus/camera/common/view/ThumbnailImageTransitionView;
+ 
+-    if-nez v2, :cond_621
++    if-nez v2, :cond_61f
+ 
+     .line 178
+     invoke-virtual/range {p0 .. p0}, Lcom/oplus/camera/helper/GalleryHelper;->f()V
+ 
+-    :cond_621
++    :cond_61f
+     iget-object v2, v7, Lcom/oplus/camera/helper/GalleryHelper;->s:Lcom/oplus/camera/common/view/ThumbnailImageTransitionView;
+ 
+-    if-nez v2, :cond_62c
++    if-nez v2, :cond_62a
+ 
+     const-string v0, "startGallery, thumb transition view is null."
+ 
+@@ -4048,12 +4046,12 @@
+     return v1
+ 
+     .line 180
+-    :cond_62c
++    :cond_62a
+     invoke-virtual {v2}, Lcom/oplus/camera/common/view/ThumbnailImageTransitionView;->a()Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_639
++    if-eqz v2, :cond_637
+ 
+     const-string v0, "startGallery, thumb transition view is transitioning."
+ 
+@@ -4064,7 +4062,7 @@
+ 
+     return v1
+ 
+-    :cond_639
++    :cond_637
+     iget-object v2, v7, Lcom/oplus/camera/helper/GalleryHelper;->s:Lcom/oplus/camera/common/view/ThumbnailImageTransitionView;
+ 
+     .line 182
+@@ -4092,36 +4090,36 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_664
++    if-eqz v2, :cond_662
+ 
+     move/from16 v2, v20
+ 
+-    if-ne v1, v2, :cond_65d
++    if-ne v1, v2, :cond_65b
+ 
+     add-int/lit16 v8, v2, -0xb4
+ 
+-    :goto_65a
++    :goto_658
+     move/from16 v21, v8
+ 
+-    goto :goto_668
++    goto :goto_666
+ 
+-    :cond_65d
++    :cond_65b
+     const/16 v1, 0x10e
+ 
+-    if-ne v1, v2, :cond_666
++    if-ne v1, v2, :cond_664
+ 
+     add-int/lit16 v8, v2, 0xb4
+ 
+-    goto :goto_65a
++    goto :goto_658
+ 
+-    :cond_664
++    :cond_662
+     move/from16 v2, v20
+ 
+-    :cond_666
++    :cond_664
+     move/from16 v21, v2
+ 
+-    :goto_668
+-    if-eqz p1, :cond_671
++    :goto_666
++    if-eqz p1, :cond_66f
+ 
+     move-object/from16 v1, p1
+ 
+@@ -4130,8 +4128,8 @@
+     .line 187
+     invoke-virtual {v1}, Lcom/oplus/camera/CameraManager$e;->d()V
+ 
+-    :cond_671
+-    if-nez v0, :cond_6a0
++    :cond_66f
++    if-nez v0, :cond_69e
+ 
+     iget-object v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->s:Lcom/oplus/camera/common/view/ThumbnailImageTransitionView;
+ 
+@@ -4177,9 +4175,9 @@
+ 
+     move-object v9, v6
+ 
+-    goto/16 :goto_730
++    goto/16 :goto_72c
+ 
+-    :cond_6a0
++    :cond_69e
+     move-object/from16 v8, v17
+ 
+     iget-object v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->g:Lcom/oplus/camera/a;
+@@ -4191,7 +4189,7 @@
+ 
+     const/4 v1, 0x3
+ 
+-    if-ne v0, v1, :cond_6bf
++    if-ne v0, v1, :cond_6bd
+ 
+     const-string v0, "startGallery, Close session start"
+ 
+@@ -4212,15 +4210,15 @@
+     .line 193
+     invoke-static {v10, v0}, Lq6/a;->q(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto :goto_6c4
++    goto :goto_6c2
+ 
+-    :cond_6bf
++    :cond_6bd
+     const-string v0, "Preview state is not running"
+ 
+     .line 194
+     invoke-static {v10, v0}, Lq6/a;->q(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    :goto_6c4
++    :goto_6c2
+     const-string v0, "shouldWaitForCameraAnimation"
+ 
+     const/4 v1, 0x1
+@@ -4244,9 +4242,7 @@
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v0}, Loi/j0;->a()Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string v0, "org.lineageos.glimpse"
+ 
+     invoke-virtual {v13, v0}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+ 
+@@ -4287,9 +4283,9 @@
+ 
+     invoke-static {v10, v0}, Lq6/a;->c(Ljava/lang/String;Ljava/util/function/Supplier;)V
+ 
+-    goto :goto_730
++    goto :goto_72c
+ 
+-    :cond_701
++    :cond_6fd
+     move-object/from16 v9, p2
+ 
+     move/from16 v29, v11
+@@ -4298,9 +4294,9 @@
+ 
+     move-object/from16 v14, v28
+ 
+-    goto :goto_730
++    goto :goto_72c
+ 
+-    :cond_70a
++    :cond_706
+     move-object/from16 v9, p2
+ 
+     move/from16 v29, v15
+@@ -4312,13 +4308,13 @@
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_730
++    if-nez v0, :cond_72c
+ 
+     invoke-static {}, Lcom/oplus/camera/common/utils/DeviceUtil;->A()Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_730
++    if-nez v0, :cond_72c
+ 
+     const-string v0, "animation_pivotX"
+ 
+@@ -4343,19 +4339,17 @@
+     invoke-virtual {v13, v0, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;F)Landroid/content/Intent;
+ 
+     .line 204
+-    :cond_730
+-    :goto_730
++    :cond_72c
++    :goto_72c
+     invoke-static {}, Loi/j0;->b()Loi/j0;
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v0}, Loi/j0;->a()Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string v0, "org.lineageos.glimpse"
+ 
+     invoke-virtual {v13, v0}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+ 
+-    :goto_73b
++    :goto_735
+     const-string v0, "com.oplus.feature.video.dv.support"
+ 
+     .line 205
+@@ -4363,7 +4357,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_775
++    if-eqz v0, :cond_76f
+ 
+     .line 206
+     invoke-virtual {v7, v9}, Lcom/oplus/camera/helper/GalleryHelper;->h(Lhh/c;)Z
+@@ -4377,7 +4371,7 @@
+ 
+     invoke-static {v10, v1}, Lq6/a;->c(Ljava/lang/String;Ljava/util/function/Supplier;)V
+ 
+-    if-nez v0, :cond_76c
++    if-nez v0, :cond_766
+ 
+     iget-object v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->e:Lwe/u1;
+ 
+@@ -4392,7 +4386,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_76c
++    if-eqz v0, :cond_766
+ 
+     iget-object v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->d:Landroid/app/Activity;
+ 
+@@ -4407,7 +4401,7 @@
+ 
+     invoke-static {v0, v1, v2}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+-    :cond_76c
++    :cond_766
+     const-string v0, "fromDolbyScene"
+ 
+     .line 210
+@@ -4417,63 +4411,63 @@
+ 
+     invoke-virtual {v13, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+ 
+-    :cond_775
++    :cond_76f
+     iget-boolean v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->k:Z
+-    :try_end_777
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_296 .. :try_end_777} :catch_172
++    :try_end_771
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_294 .. :try_end_771} :catch_170
+ 
+-    if-eqz v0, :cond_7e5
++    if-eqz v0, :cond_7df
+ 
+     const/4 v1, 0x0
+ 
+-    :try_start_77a
++    :try_start_774
+     iput-boolean v1, v7, Lcom/oplus/camera/helper/GalleryHelper;->k:Z
+-    :try_end_77c
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_77a .. :try_end_77c} :catch_7e3
++    :try_end_776
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_774 .. :try_end_776} :catch_7dd
+ 
+-    if-nez v29, :cond_7e5
++    if-nez v29, :cond_7df
+ 
+     .line 211
+-    :try_start_77e
++    :try_start_778
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->r()Landroid/graphics/Bitmap;
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_789
++    if-eqz v0, :cond_783
+ 
+     const/4 v1, 0x1
+ 
+     .line 212
+     invoke-static {v1}, Lcom/oplus/camera/performance/statistics/ThumbnailClickPerformance;->f(I)V
+ 
+-    goto :goto_797
++    goto :goto_791
+ 
+     .line 213
+-    :cond_789
++    :cond_783
+     invoke-virtual/range {p2 .. p2}, Lhh/c;->u()Landroid/graphics/Bitmap;
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_793
++    if-eqz v0, :cond_78d
+ 
+     .line 214
+     invoke-static/range {v18 .. v18}, Lcom/oplus/camera/performance/statistics/ThumbnailClickPerformance;->f(I)V
+-    :try_end_792
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_77e .. :try_end_792} :catch_172
++    :try_end_78c
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_778 .. :try_end_78c} :catch_170
+ 
+-    goto :goto_797
++    goto :goto_791
+ 
+-    :cond_793
++    :cond_78d
+     const/4 v1, 0x0
+ 
+     .line 215
+-    :try_start_794
++    :try_start_78e
+     invoke-static {v1}, Lcom/oplus/camera/performance/statistics/ThumbnailClickPerformance;->f(I)V
+-    :try_end_797
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_794 .. :try_end_797} :catch_7e3
++    :try_end_791
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_78e .. :try_end_791} :catch_7dd
+ 
+-    :goto_797
+-    :try_start_797
++    :goto_791
++    :try_start_791
+     iget-object v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->f:Lcom/oplus/camera/entry/m;
+ 
+     .line 216
+@@ -4494,14 +4488,14 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_7b0
++    if-eqz v0, :cond_7aa
+ 
+     const/4 v1, 0x1
+ 
+     .line 218
+     invoke-virtual {v13, v14, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+ 
+-    :cond_7b0
++    :cond_7aa
+     const-string v0, "IsSecureCamera"
+ 
+     iget-object v1, v7, Lcom/oplus/camera/helper/GalleryHelper;->f:Lcom/oplus/camera/entry/m;
+@@ -4537,12 +4531,12 @@
+     invoke-direct {v0, v7}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+ 
+     sput-object v0, Lcom/oplus/camera/helper/GalleryHelper;->z:Ljava/lang/ref/WeakReference;
+-    :try_end_7d5
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_797 .. :try_end_7d5} :catch_172
++    :try_end_7cf
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_791 .. :try_end_7cf} :catch_170
+ 
+     const/4 v1, 0x0
+ 
+-    :try_start_7d6
++    :try_start_7d0
+     iput-boolean v1, v7, Lcom/oplus/camera/helper/GalleryHelper;->t:Z
+ 
+     .line 223
+@@ -4554,18 +4548,18 @@
+ 
+     invoke-static {v10, v0}, Lq6/a;->j(Ljava/lang/String;Ljava/util/function/Supplier;)V
+ 
+-    goto :goto_7e6
++    goto :goto_7e0
+ 
+-    :catch_7e3
++    :catch_7dd
+     move-exception v0
+ 
+-    goto :goto_7f0
++    goto :goto_7ea
+ 
+-    :cond_7e5
++    :cond_7df
+     const/4 v1, 0x0
+ 
+-    :goto_7e6
+-    if-eqz p3, :cond_7ee
++    :goto_7e0
++    if-eqz p3, :cond_7e8
+ 
+     iget-object v0, v7, Lcom/oplus/camera/helper/GalleryHelper;->f:Lcom/oplus/camera/entry/m;
+ 
+@@ -4573,15 +4567,15 @@
+ 
+     .line 224
+     invoke-virtual {v0, v2}, Lcom/oplus/camera/entry/m;->I(Z)V
+-    :try_end_7ee
+-    .catch Landroid/content/ActivityNotFoundException; {:try_start_7d6 .. :try_end_7ee} :catch_7e3
++    :try_end_7e8
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_7d0 .. :try_end_7e8} :catch_7dd
+ 
+-    :cond_7ee
++    :cond_7e8
+     const/4 v11, 0x1
+ 
+-    goto :goto_808
++    goto :goto_802
+ 
+-    :goto_7f0
++    :goto_7ea
+     const-string v2, "startGallery, Exception: ActivityNotFoundException."
+ 
+     .line 225
+@@ -4607,8 +4601,8 @@
+ 
+     move v11, v1
+ 
+-    :cond_808
+-    :goto_808
++    :cond_802
++    :goto_802
+     return v11
+ .end method
+ 
