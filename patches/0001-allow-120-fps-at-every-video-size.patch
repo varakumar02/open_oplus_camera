@@ -1,0 +1,2639 @@
+diff --git a/classes/com/oplus/camera/entry/m.smali b/classes/com/oplus/camera/entry/m.smali
+index ef87972294da2e3b1be7333ea8d4f1ff20087dcf..b60ba7d4f33c8eee6d479067b8ef9b57b51590d3 100644
+--- a/classes/com/oplus/camera/entry/m.smali
++++ b/classes/com/oplus/camera/entry/m.smali
+@@ -9402,7 +9402,7 @@
+ 
+     const/4 v7, 0x0
+ 
+-    if-ne v2, v4, :cond_2ea
++    if-ne v2, v4, :cond_2ec
+ 
+     .line 3
+     invoke-virtual {v12, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@@ -9411,7 +9411,7 @@
+ 
+     const-string v23, "com.oplus.feature.video.sat.mask"
+ 
+-    if-eqz v4, :cond_1f0
++    if-eqz v4, :cond_1f2
+ 
+     const-string v4, "com.oplus.feature.video.sat.support"
+ 
+@@ -9885,7 +9885,7 @@
+ 
+     and-int/lit8 v4, v4, 0x8
+ 
+-    if-nez v4, :cond_1d2
++    if-nez v4, :cond_1d4
+ 
+     invoke-static {v2}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
+ 
+@@ -9897,19 +9897,21 @@
+ 
+     const/16 v4, 0x78
+ 
+-    if-ne v2, v4, :cond_1d2
++    if-ne v2, v4, :cond_1d4
+ 
+-    invoke-virtual {v0, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    const-string v2, "video_size_8k"
++
++    invoke-virtual {v2, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_1d2
++    if-nez v2, :cond_1d4
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_1d2
++    :cond_1d4
+     const/4 v2, 0x0
+ 
+     .line 37
+@@ -9919,7 +9921,7 @@
+ 
+     and-int/lit8 v4, v4, 0x10
+ 
+-    if-nez v4, :cond_1e4
++    if-nez v4, :cond_1e6
+ 
+     const-string v4, "video_size_8k"
+ 
+@@ -9927,11 +9929,11 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_1e4
++    if-eqz v4, :cond_1e6
+ 
+     return v2
+ 
+-    :cond_1e4
++    :cond_1e6
+     move-object/from16 v8, v20
+ 
+     move-object/from16 v11, v21
+@@ -9942,9 +9944,9 @@
+ 
+     move-object/from16 v4, v27
+ 
+-    goto/16 :goto_2f6
++    goto/16 :goto_2f8
+ 
+-    :cond_1f0
++    :cond_1f2
+     move-object/from16 v27, v8
+ 
+     move-object/from16 v25, v9
+@@ -9958,14 +9960,14 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_222
++    if-eqz v2, :cond_224
+ 
+     .line 39
+     invoke-static {}, Lr6/n;->z()Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_220
++    if-eqz v2, :cond_222
+ 
+     sget-object v2, Lp6/f;->D:Ln6/a;
+ 
+@@ -9982,7 +9984,7 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_220
++    if-nez v2, :cond_222
+ 
+     sget-object v2, Lp6/f;->B:Ln6/a;
+ 
+@@ -9995,14 +9997,14 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_1e4
++    if-eqz v2, :cond_1e6
+ 
+-    :cond_220
++    :cond_222
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_222
++    :cond_224
+     const/4 v2, 0x0
+ 
+     .line 42
+@@ -10010,19 +10012,19 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_23d
++    if-eqz v4, :cond_23f
+ 
+     .line 43
+     invoke-static {}, Lr6/n;->z()Z
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_230
++    if-nez v4, :cond_232
+ 
+     return v2
+ 
+     .line 44
+-    :cond_230
++    :cond_232
+     sget-object v4, Lp6/g;->v:Ln6/a;
+ 
+     invoke-virtual {v3, v4, v15}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+@@ -10033,23 +10035,23 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_1e4
++    if-eqz v4, :cond_1e6
+ 
+     return v2
+ 
+     .line 45
+-    :cond_23d
++    :cond_23f
+     invoke-virtual {v10, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_2d9
++    if-nez v2, :cond_2db
+ 
+     invoke-virtual {v13, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_2d9
++    if-nez v2, :cond_2db
+ 
+     move-object/from16 v2, v25
+ 
+@@ -10057,7 +10059,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_25c
++    if-eqz v4, :cond_25e
+ 
+     move-object/from16 v8, v20
+ 
+@@ -10065,14 +10067,14 @@
+ 
+     move-object/from16 v9, v22
+ 
+-    :goto_257
++    :goto_259
+     move-object/from16 v4, v27
+ 
+     const/4 v7, 0x0
+ 
+-    goto/16 :goto_2e3
++    goto/16 :goto_2e5
+ 
+-    :cond_25c
++    :cond_25e
+     move-object/from16 v4, v27
+ 
+     .line 46
+@@ -10082,7 +10084,7 @@
+ 
+     const-string v8, "com.oplus.feature.fast.video.sat.support"
+ 
+-    if-eqz v7, :cond_2a9
++    if-eqz v7, :cond_2ab
+ 
+     .line 47
+     sget-object v7, Lp6/f;->s:Ln6/a;
+@@ -10108,7 +10110,7 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_290
++    if-eqz v8, :cond_292
+ 
+     sget-object v8, Lp6/f;->G:Ln6/a;
+ 
+@@ -10130,47 +10132,47 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_292
++    if-eqz v8, :cond_294
+ 
+-    :cond_290
++    :cond_292
+     const/4 v7, 0x0
+ 
+-    goto :goto_2a8
++    goto :goto_2aa
+ 
+     .line 53
+-    :cond_292
++    :cond_294
+     invoke-static/range {v23 .. v23}, Lcom/oplus/camera/configure/CameraConfig;->i(Ljava/lang/String;)I
+ 
+     move-result v8
+ 
+     and-int/lit8 v8, v8, 0x2
+ 
+-    if-nez v8, :cond_2a2
++    if-nez v8, :cond_2a4
+ 
+     .line 54
+     invoke-virtual {v0, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_2a2
++    if-eqz v7, :cond_2a4
+ 
+     const/4 v7, 0x0
+ 
+     return v7
+ 
+-    :cond_2a2
++    :cond_2a4
+     const/4 v7, 0x0
+ 
+     move-object/from16 v8, v20
+ 
+     move-object/from16 v11, v21
+ 
+-    goto :goto_2f6
++    goto :goto_2f8
+ 
+-    :goto_2a8
++    :goto_2aa
+     return v7
+ 
+-    :cond_2a9
++    :cond_2ab
+     move-object/from16 v11, v21
+ 
+     move-object/from16 v9, v22
+@@ -10182,23 +10184,23 @@
+ 
+     move-result v12
+ 
+-    if-eqz v12, :cond_2be
++    if-eqz v12, :cond_2c0
+ 
+     .line 56
+     invoke-static {v8}, Lcom/oplus/camera/configure/CameraConfig;->getConfigBooleanValue(Ljava/lang/String;)Z
+ 
+     move-result v8
+ 
+-    if-nez v8, :cond_2bb
++    if-nez v8, :cond_2bd
+ 
+     return v7
+ 
+-    :cond_2bb
++    :cond_2bd
+     move-object/from16 v8, v20
+ 
+-    goto :goto_2f6
++    goto :goto_2f8
+ 
+-    :cond_2be
++    :cond_2c0
+     const-string v8, "groupshot"
+ 
+     .line 57
+@@ -10206,11 +10208,11 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_2c7
++    if-eqz v8, :cond_2c9
+ 
+     return v7
+ 
+-    :cond_2c7
++    :cond_2c9
+     move-object/from16 v8, v20
+ 
+     .line 58
+@@ -10218,11 +10220,11 @@
+ 
+     move-result v12
+ 
+-    if-eqz v12, :cond_2d0
++    if-eqz v12, :cond_2d2
+ 
+     return v7
+ 
+-    :cond_2d0
++    :cond_2d2
+     const-string v12, "groupPhoto"
+ 
+     .line 59
+@@ -10230,11 +10232,11 @@
+ 
+     move-result v12
+ 
+-    if-eqz v12, :cond_2f6
++    if-eqz v12, :cond_2f8
+ 
+     return v7
+ 
+-    :cond_2d9
++    :cond_2db
+     move-object/from16 v8, v20
+ 
+     move-object/from16 v11, v21
+@@ -10243,19 +10245,19 @@
+ 
+     move-object/from16 v2, v25
+ 
+-    goto/16 :goto_257
++    goto/16 :goto_259
+ 
+     .line 60
+-    :goto_2e3
++    :goto_2e5
+     invoke-static {}, Lr6/n;->z()Z
+ 
+     move-result v12
+ 
+-    if-nez v12, :cond_2f6
++    if-nez v12, :cond_2f8
+ 
+     return v7
+ 
+-    :cond_2ea
++    :cond_2ec
+     move-object v4, v8
+ 
+     move-object v2, v9
+@@ -10271,8 +10273,8 @@
+     move-object/from16 v9, v22
+ 
+     .line 61
+-    :cond_2f6
+-    :goto_2f6
++    :cond_2f8
++    :goto_2f8
+     sget-object v7, Lcom/oplus/camera/entry/m$a;->back_tele:Lcom/oplus/camera/entry/m$a;
+ 
+     const-string v12, "panorama"
+@@ -10319,7 +10321,7 @@
+ 
+     move-object/from16 v0, p2
+ 
+-    if-ne v0, v7, :cond_584
++    if-ne v0, v7, :cond_586
+ 
+     .line 62
+     invoke-virtual {v11, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@@ -10330,7 +10332,7 @@
+ 
+     const-string v11, "camera_tele"
+ 
+-    if-eqz v7, :cond_34e
++    if-eqz v7, :cond_350
+ 
+     .line 63
+     invoke-static/range {p1 .. p1}, Lcom/oplus/camera/entry/m;->j(Ljava/lang/String;)Ljava/lang/String;
+@@ -10341,20 +10343,20 @@
+ 
+     move-result v7
+ 
+-    if-nez v7, :cond_33c
++    if-nez v7, :cond_33e
+ 
+     const/4 v7, 0x0
+ 
+     return v7
+ 
+-    :cond_33c
++    :cond_33e
+     move-object/from16 v28, v2
+ 
+     move-object/from16 v18, v9
+ 
+     move-object/from16 v35, v10
+ 
+-    :goto_342
++    :goto_344
+     move-object/from16 v7, v26
+ 
+     move-object/from16 v11, v29
+@@ -10363,12 +10365,12 @@
+ 
+     move-object/from16 v26, v4
+ 
+-    :goto_34a
++    :goto_34c
+     move-object/from16 v4, v31
+ 
+-    goto/16 :goto_58e
++    goto/16 :goto_590
+ 
+-    :cond_34e
++    :cond_350
+     const/4 v7, 0x0
+ 
+     .line 64
+@@ -10376,7 +10378,7 @@
+ 
+     move-result v24
+ 
+-    if-eqz v24, :cond_365
++    if-eqz v24, :cond_367
+ 
+     .line 65
+     sget-object v7, Lp6/f;->h:Ln6/a;
+@@ -10391,19 +10393,19 @@
+ 
+     move-result v7
+ 
+-    if-nez v7, :cond_33c
++    if-nez v7, :cond_33e
+ 
+     const/4 v7, 0x0
+ 
+     return v7
+ 
+     .line 66
+-    :cond_365
++    :cond_367
+     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v24
+ 
+-    if-eqz v24, :cond_37a
++    if-eqz v24, :cond_37c
+ 
+     .line 67
+     sget-object v11, Lbe/b;->e:Ln6/a;
+@@ -10418,17 +10420,17 @@
+ 
+     move-result v11
+ 
+-    if-nez v11, :cond_33c
++    if-nez v11, :cond_33e
+ 
+     return v7
+ 
+     .line 68
+-    :cond_37a
++    :cond_37c
+     invoke-virtual {v10, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_3a1
++    if-eqz v7, :cond_3a3
+ 
+     .line 69
+     sget-object v7, Lp6/g;->Q:Ln6/a;
+@@ -10439,16 +10441,16 @@
+ 
+     move-object/from16 v35, v10
+ 
+-    if-eqz v17, :cond_38d
++    if-eqz v17, :cond_38f
+ 
+     move-object/from16 v10, v32
+ 
+-    goto :goto_38e
++    goto :goto_390
+ 
+-    :cond_38d
++    :cond_38f
+     move-object v10, v8
+ 
+-    :goto_38e
++    :goto_390
+     invoke-virtual {v3, v7, v10}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v7
+@@ -10459,20 +10461,20 @@
+ 
+     move-result v7
+ 
+-    if-nez v7, :cond_39c
++    if-nez v7, :cond_39e
+ 
+     const/4 v7, 0x0
+ 
+     return v7
+ 
+-    :cond_39c
++    :cond_39e
+     move-object/from16 v28, v2
+ 
+     move-object/from16 v18, v9
+ 
+-    goto :goto_342
++    goto :goto_344
+ 
+-    :cond_3a1
++    :cond_3a3
+     move-object/from16 v35, v10
+ 
+     .line 70
+@@ -10482,7 +10484,7 @@
+ 
+     const-string v10, "com.oplus.tele.high.picture.size.support"
+ 
+-    if-eqz v7, :cond_3df
++    if-eqz v7, :cond_3e1
+ 
+     .line 71
+     sget-object v7, Lbe/b;->p:Ln6/a;
+@@ -10495,14 +10497,14 @@
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_3cf
++    if-eqz v7, :cond_3d1
+ 
+     .line 72
+     invoke-static {v10}, Lcom/oplus/camera/configure/CameraConfig;->getConfigBooleanValue(Ljava/lang/String;)Z
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_3cf
++    if-eqz v7, :cond_3d1
+ 
+     sget-object v7, Lp6/f;->D:Ln6/a;
+ 
+@@ -10519,14 +10521,14 @@
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_3cf
++    if-eqz v7, :cond_3d1
+ 
+     const/4 v7, 0x1
+ 
+     return v7
+ 
+     .line 74
+-    :cond_3cf
++    :cond_3d1
+     sget-object v7, Lp6/f;->h:Ln6/a;
+ 
+     invoke-virtual {v3, v7, v8}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+@@ -10539,28 +10541,28 @@
+ 
+     move-result v7
+ 
+-    if-nez v7, :cond_39c
++    if-nez v7, :cond_39e
+ 
+     const/4 v7, 0x0
+ 
+     return v7
+ 
+     .line 75
+-    :cond_3df
++    :cond_3e1
+     invoke-virtual {v14, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v7
+ 
+-    if-nez v7, :cond_3eb
++    if-nez v7, :cond_3ed
+ 
+     .line 76
+     invoke-virtual {v4, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_3fb
++    if-eqz v7, :cond_3fd
+ 
+-    :cond_3eb
++    :cond_3ed
+     move-object/from16 v28, v2
+ 
+     move-object/from16 v18, v9
+@@ -10575,15 +10577,15 @@
+ 
+     move-object/from16 v4, v31
+ 
+-    goto/16 :goto_54e
++    goto/16 :goto_550
+ 
+     .line 77
+-    :cond_3fb
++    :cond_3fd
+     invoke-virtual {v9, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_427
++    if-eqz v7, :cond_429
+ 
+     .line 78
+     sget-object v7, Lbe/b;->p:Ln6/a;
+@@ -10598,21 +10600,21 @@
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_417
++    if-eqz v7, :cond_419
+ 
+     .line 79
+     invoke-static {v10}, Lcom/oplus/camera/configure/CameraConfig;->getConfigBooleanValue(Ljava/lang/String;)Z
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_417
++    if-eqz v7, :cond_419
+ 
+     const/4 v7, 0x1
+ 
+     return v7
+ 
+     .line 80
+-    :cond_417
++    :cond_419
+     sget-object v7, Lbe/b;->e:Ln6/a;
+ 
+     invoke-virtual {v3, v7, v15}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+@@ -10625,13 +10627,13 @@
+ 
+     move-result v7
+ 
+-    if-nez v7, :cond_39c
++    if-nez v7, :cond_39e
+ 
+     const/4 v7, 0x0
+ 
+     return v7
+ 
+-    :cond_427
++    :cond_429
+     const/4 v7, 0x0
+ 
+     .line 81
+@@ -10639,7 +10641,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_43d
++    if-eqz v10, :cond_43f
+ 
+     .line 82
+     sget-object v10, Lbe/b;->e:Ln6/a;
+@@ -10654,11 +10656,11 @@
+ 
+     move-result v10
+ 
+-    if-nez v10, :cond_39c
++    if-nez v10, :cond_39e
+ 
+     return v7
+ 
+-    :cond_43d
++    :cond_43f
+     move-object/from16 v7, v26
+ 
+     .line 83
+@@ -10666,7 +10668,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_4e8
++    if-eqz v10, :cond_4ea
+ 
+     .line 84
+     sget-object v10, Lw7/a;->b:Ln6/a;
+@@ -10715,7 +10717,7 @@
+ 
+     const/16 v11, 0x3c
+ 
+-    if-ne v10, v11, :cond_491
++    if-ne v10, v11, :cond_493
+ 
+     move-object/from16 v10, v33
+ 
+@@ -10724,7 +10726,7 @@
+ 
+     move-result v11
+ 
+-    if-eqz v11, :cond_493
++    if-eqz v11, :cond_495
+ 
+     const-string v11, "com.oplus.feature.video.4k60fps.tele.support"
+ 
+@@ -10733,7 +10735,7 @@
+ 
+     move-result v11
+ 
+-    if-eqz v11, :cond_493
++    if-eqz v11, :cond_495
+ 
+     sget-object v11, Lbe/b;->e:Ln6/a;
+ 
+@@ -10748,17 +10750,17 @@
+ 
+     move-result v11
+ 
+-    if-eqz v11, :cond_493
++    if-eqz v11, :cond_495
+ 
+     const/4 v11, 0x1
+ 
+     return v11
+ 
+-    :cond_491
++    :cond_493
+     move-object/from16 v10, v33
+ 
+     .line 92
+-    :cond_493
++    :cond_495
+     invoke-static {v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ 
+     move-result v11
+@@ -10767,14 +10769,14 @@
+ 
+     const/16 v2, 0x1e
+ 
+-    if-ne v11, v2, :cond_4bb
++    if-ne v11, v2, :cond_4bd
+ 
+     .line 93
+     invoke-virtual {v10, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_4bb
++    if-eqz v2, :cond_4bd
+ 
+     const-string v2, "com.oplus.feature.video.4k30fps.tele.support"
+ 
+@@ -10783,7 +10785,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_4bb
++    if-eqz v2, :cond_4bd
+ 
+     sget-object v2, Lbe/b;->e:Ln6/a;
+ 
+@@ -10798,14 +10800,14 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_4bb
++    if-eqz v2, :cond_4bd
+ 
+     const/4 v2, 0x1
+ 
+     return v2
+ 
+     .line 96
+-    :cond_4bb
++    :cond_4bd
+     invoke-static {v4}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
+ 
+     move-result-object v2
+@@ -10816,21 +10818,21 @@
+ 
+     const/16 v4, 0x3c
+ 
+-    if-eq v2, v4, :cond_4cd
++    if-eq v2, v4, :cond_4cf
+ 
+     invoke-virtual {v10, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_4cf
++    if-eqz v2, :cond_4d1
+ 
+-    :cond_4cd
++    :cond_4cf
+     const/4 v2, 0x0
+ 
+-    goto :goto_4e7
++    goto :goto_4e9
+ 
+     .line 97
+-    :cond_4cf
++    :cond_4d1
+     sget-object v2, Lbe/b;->e:Ln6/a;
+ 
+     invoke-virtual {v3, v2, v15}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+@@ -10843,25 +10845,25 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_4df
++    if-nez v2, :cond_4e1
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_4df
++    :cond_4e1
+     move-object/from16 v33, v10
+ 
+     move-object/from16 v11, v29
+ 
+     move-object/from16 v9, v30
+ 
+-    goto/16 :goto_34a
++    goto/16 :goto_34c
+ 
+-    :goto_4e7
++    :goto_4e9
+     return v2
+ 
+-    :cond_4e8
++    :cond_4ea
+     move-object/from16 v28, v2
+ 
+     move-object/from16 v26, v4
+@@ -10879,7 +10881,7 @@
+ 
+     move-result v9
+ 
+-    if-eqz v9, :cond_513
++    if-eqz v9, :cond_515
+ 
+     .line 99
+     invoke-static {}, Lcom/oplus/camera/data/DataManager;->getInstance()Lcom/oplus/camera/data/DataManager;
+@@ -10896,22 +10898,22 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_50b
++    if-nez v2, :cond_50d
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_50b
++    :cond_50d
+     move-object/from16 v33, v10
+ 
+     move-object/from16 v11, v29
+ 
+     move-object/from16 v9, v30
+ 
+-    goto/16 :goto_58e
++    goto/16 :goto_590
+ 
+-    :cond_513
++    :cond_515
+     move-object/from16 v9, v30
+ 
+     .line 100
+@@ -10919,7 +10921,7 @@
+ 
+     move-result v11
+ 
+-    if-eqz v11, :cond_52f
++    if-eqz v11, :cond_531
+ 
+     .line 101
+     sget-object v11, Lbe/b;->e:Ln6/a;
+@@ -10934,18 +10936,18 @@
+ 
+     move-result v11
+ 
+-    if-nez v11, :cond_52a
++    if-nez v11, :cond_52c
+ 
+     return v2
+ 
+-    :cond_52a
++    :cond_52c
+     move-object/from16 v33, v10
+ 
+     move-object/from16 v11, v29
+ 
+-    goto :goto_58e
++    goto :goto_590
+ 
+-    :cond_52f
++    :cond_531
+     move-object/from16 v11, v29
+ 
+     .line 102
+@@ -10953,7 +10955,7 @@
+ 
+     move-result v17
+ 
+-    if-eqz v17, :cond_54b
++    if-eqz v17, :cond_54d
+ 
+     .line 103
+     invoke-static {}, Lcom/oplus/camera/data/DataManager;->getInstance()Lcom/oplus/camera/data/DataManager;
+@@ -10972,19 +10974,19 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_58e
++    if-nez v2, :cond_590
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_54b
++    :cond_54d
+     move-object/from16 v33, v10
+ 
+-    goto :goto_58e
++    goto :goto_590
+ 
+     .line 104
+-    :goto_54e
++    :goto_550
+     sget-object v2, Lbe/b;->p:Ln6/a;
+ 
+     invoke-virtual {v3, v2, v15}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+@@ -10997,14 +10999,14 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_574
++    if-eqz v2, :cond_576
+ 
+     .line 105
+     invoke-static {v10}, Lcom/oplus/camera/configure/CameraConfig;->getConfigBooleanValue(Ljava/lang/String;)Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_574
++    if-eqz v2, :cond_576
+ 
+     sget-object v2, Lp6/f;->D:Ln6/a;
+ 
+@@ -11021,14 +11023,14 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_574
++    if-eqz v2, :cond_576
+ 
+     const/4 v2, 0x1
+ 
+     return v2
+ 
+     .line 107
+-    :cond_574
++    :cond_576
+     sget-object v2, Lbe/b;->e:Ln6/a;
+ 
+     invoke-virtual {v3, v2, v15}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+@@ -11041,13 +11043,13 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_58e
++    if-nez v2, :cond_590
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_584
++    :cond_586
+     move-object/from16 v28, v2
+ 
+     move-object/from16 v18, v9
+@@ -11056,14 +11058,14 @@
+ 
+     move-object/from16 v34, v11
+ 
+-    goto/16 :goto_342
++    goto/16 :goto_344
+ 
+     .line 108
+-    :cond_58e
+-    :goto_58e
++    :cond_590
++    :goto_590
+     sget-object v2, Lcom/oplus/camera/entry/m$a;->back_macro:Lcom/oplus/camera/entry/m$a;
+ 
+-    if-ne v0, v2, :cond_5b6
++    if-ne v0, v2, :cond_5b8
+ 
+     move-object/from16 v2, v34
+ 
+@@ -11071,23 +11073,23 @@
+ 
+     move-result v10
+ 
+-    if-nez v10, :cond_5a4
++    if-nez v10, :cond_5a6
+ 
+     invoke-virtual {v12, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_5a1
++    if-eqz v10, :cond_5a3
+ 
+-    goto :goto_5a4
++    goto :goto_5a6
+ 
+-    :cond_5a1
++    :cond_5a3
+     move-object/from16 v29, v11
+ 
+-    goto :goto_5ba
++    goto :goto_5bc
+ 
+-    :cond_5a4
+-    :goto_5a4
++    :cond_5a6
++    :goto_5a6
+     sget-object v10, Lp6/f;->h:Ln6/a;
+ 
+     invoke-virtual {v3, v10, v8}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+@@ -11102,20 +11104,20 @@
+ 
+     move-result v10
+ 
+-    if-nez v10, :cond_5ba
++    if-nez v10, :cond_5bc
+ 
+     const/4 v10, 0x0
+ 
+     return v10
+ 
+-    :cond_5b6
++    :cond_5b8
+     move-object/from16 v29, v11
+ 
+     move-object/from16 v2, v34
+ 
+     .line 109
+-    :cond_5ba
+-    :goto_5ba
++    :cond_5bc
++    :goto_5bc
+     sget-object v10, Lbe/b;->b:Ln6/a;
+ 
+     .line 110
+@@ -11160,7 +11162,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_5fe
++    if-eqz v4, :cond_600
+ 
+     const-string v4, "com.oplus.feature.video.super.eis.wide.support"
+ 
+@@ -11169,7 +11171,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_5fe
++    if-eqz v4, :cond_600
+ 
+     sget-object v4, Lk8/a;->e:Ln6/a;
+ 
+@@ -11188,20 +11190,20 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_600
++    if-eqz v4, :cond_602
+ 
+     const/4 v4, 0x1
+ 
+-    goto :goto_601
++    goto :goto_603
+ 
+-    :cond_5fe
++    :cond_600
+     move-object/from16 v30, v12
+ 
+-    :cond_600
++    :cond_602
+     const/4 v4, 0x0
+ 
+     .line 118
+-    :goto_601
++    :goto_603
+     invoke-virtual/range {p0 .. p0}, Lcom/oplus/camera/entry/m;->n()Z
+ 
+     move-result v12
+@@ -11212,7 +11214,7 @@
+ 
+     const-string v8, "portrait"
+ 
+-    if-eqz v12, :cond_625
++    if-eqz v12, :cond_627
+ 
+     move-object/from16 v12, p0
+ 
+@@ -11226,34 +11228,34 @@
+ 
+     move-result v13
+ 
+-    if-eqz v13, :cond_62b
++    if-eqz v13, :cond_62d
+ 
+     .line 119
+     invoke-static/range {v34 .. v34}, Lcom/oplus/camera/configure/CameraConfig;->getConfigBooleanValue(Ljava/lang/String;)Z
+ 
+     move-result v13
+ 
+-    if-eqz v13, :cond_62b
++    if-eqz v13, :cond_62d
+ 
+     move-object/from16 v38, v8
+ 
+     const/4 v13, 0x1
+ 
+-    goto :goto_62e
++    goto :goto_630
+ 
+-    :cond_625
++    :cond_627
+     move-object/from16 v12, p0
+ 
+     move-object/from16 v37, v33
+ 
+     move-object/from16 v33, v13
+ 
+-    :cond_62b
++    :cond_62d
+     move-object/from16 v38, v8
+ 
+     const/4 v13, 0x0
+ 
+-    :goto_62e
++    :goto_630
+     iget-object v8, v12, Lcom/oplus/camera/entry/m;->g:Ljava/lang/String;
+ 
+     move-object/from16 v39, v9
+@@ -11269,14 +11271,14 @@
+ 
+     const-string v41, "com.oplus.portrait.zoom.value.default"
+ 
+-    if-eqz v8, :cond_64f
++    if-eqz v8, :cond_651
+ 
+     .line 121
+     invoke-static/range {v34 .. v34}, Lcom/oplus/camera/configure/CameraConfig;->getConfigBooleanValue(Ljava/lang/String;)Z
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_64f
++    if-eqz v8, :cond_651
+ 
+     .line 122
+     invoke-static/range {v41 .. v41}, Lcom/oplus/camera/configure/CameraConfig;->d(Ljava/lang/String;)F
+@@ -11285,17 +11287,17 @@
+ 
+     cmpl-float v8, v40, v8
+ 
+-    if-nez v8, :cond_64f
++    if-nez v8, :cond_651
+ 
+     const/16 v42, 0x1
+ 
+-    goto :goto_651
++    goto :goto_653
+ 
+-    :cond_64f
++    :cond_651
+     const/16 v42, 0x0
+ 
+     .line 123
+-    :goto_651
++    :goto_653
+     sget-object v8, Lp6/f;->L:Ln6/a;
+ 
+     invoke-virtual {v3, v8}, Lcom/oplus/camera/data/DataManager;->b(Ln6/a;)Ljava/lang/Object;
+@@ -11304,16 +11306,16 @@
+ 
+     check-cast v43, Ljava/lang/String;
+ 
+-    if-eqz v43, :cond_669
++    if-eqz v43, :cond_66b
+ 
+-    if-eqz v13, :cond_660
++    if-eqz v13, :cond_662
+ 
+     move/from16 v8, v42
+ 
+-    goto :goto_684
++    goto :goto_686
+ 
+     .line 124
+-    :cond_660
++    :cond_662
+     invoke-virtual {v3, v8, v15}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v8
+@@ -11322,26 +11324,26 @@
+ 
+     move-result v8
+ 
+-    goto :goto_684
++    goto :goto_686
+ 
+-    :cond_669
++    :cond_66b
+     iget-object v8, v12, Lcom/oplus/camera/entry/m;->g:Ljava/lang/String;
+ 
+-    if-eqz v8, :cond_683
++    if-eqz v8, :cond_685
+ 
+     .line 125
+     invoke-virtual {v9, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_683
++    if-eqz v8, :cond_685
+ 
+     .line 126
+     invoke-static/range {v34 .. v34}, Lcom/oplus/camera/configure/CameraConfig;->getConfigBooleanValue(Ljava/lang/String;)Z
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_683
++    if-eqz v8, :cond_685
+ 
+     .line 127
+     invoke-static/range {v41 .. v41}, Lcom/oplus/camera/configure/CameraConfig;->d(Ljava/lang/String;)F
+@@ -11350,16 +11352,16 @@
+ 
+     cmpl-float v8, v40, v8
+ 
+-    if-nez v8, :cond_683
++    if-nez v8, :cond_685
+ 
+     const/4 v8, 0x1
+ 
+-    goto :goto_684
++    goto :goto_686
+ 
+-    :cond_683
++    :cond_685
+     const/4 v8, 0x0
+ 
+-    :goto_684
++    :goto_686
+     const-string v9, "com.oplus.rear.single.bokeh.support"
+ 
+     .line 128
+@@ -11367,7 +11369,7 @@
+ 
+     move-result v9
+ 
+-    if-eqz v9, :cond_6a8
++    if-eqz v9, :cond_6aa
+ 
+     sget-object v9, Lx9/a;->o:Ln6/a;
+ 
+@@ -11396,16 +11398,16 @@
+ 
+     move-result v12
+ 
+-    if-eq v9, v12, :cond_6a8
++    if-eq v9, v12, :cond_6aa
+ 
+     const/4 v9, 0x1
+ 
+-    goto :goto_6a9
++    goto :goto_6ab
+ 
+-    :cond_6a8
++    :cond_6aa
+     const/4 v9, 0x0
+ 
+-    :goto_6a9
++    :goto_6ab
+     const-string v12, "com.oplus.ultra.wide.high.picturesize"
+ 
+     .line 132
+@@ -11413,7 +11415,7 @@
+ 
+     move-result v12
+ 
+-    if-eqz v12, :cond_6cf
++    if-eqz v12, :cond_6d1
+ 
+     sget-object v12, Lp6/f;->D:Ln6/a;
+ 
+@@ -11430,7 +11432,7 @@
+ 
+     move-result v12
+ 
+-    if-eqz v12, :cond_6cf
++    if-eqz v12, :cond_6d1
+ 
+     sget-object v12, Lp6/g;->T:Ln6/a;
+ 
+@@ -11443,37 +11445,37 @@
+ 
+     move-result v12
+ 
+-    if-eqz v12, :cond_6cf
++    if-eqz v12, :cond_6d1
+ 
+     const/4 v12, 0x1
+ 
+-    goto :goto_6d0
++    goto :goto_6d2
+ 
+-    :cond_6cf
++    :cond_6d1
+     const/4 v12, 0x0
+ 
+     .line 135
+-    :goto_6d0
++    :goto_6d2
+     sget-object v13, Lcom/oplus/camera/entry/m$a;->back_wide:Lcom/oplus/camera/entry/m$a;
+ 
+-    if-ne v0, v13, :cond_6e0
++    if-ne v0, v13, :cond_6e2
+ 
+     .line 136
+     invoke-virtual {v14, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v13
+ 
+-    if-eqz v13, :cond_6ee
++    if-eqz v13, :cond_6f0
+ 
+-    if-nez v11, :cond_6e0
++    if-nez v11, :cond_6e2
+ 
+-    if-nez v12, :cond_6e0
++    if-nez v12, :cond_6e2
+ 
+     const/4 v13, 0x0
+ 
+     return v13
+ 
+-    :cond_6e0
++    :cond_6e2
+     move/from16 v23, v4
+ 
+     move/from16 v21, v8
+@@ -11482,14 +11484,14 @@
+ 
+     move-object/from16 v13, v32
+ 
+-    :goto_6e8
++    :goto_6ea
+     move-object/from16 v2, v35
+ 
+     move-object/from16 v9, v36
+ 
+-    goto/16 :goto_8a5
++    goto/16 :goto_8a7
+ 
+-    :cond_6ee
++    :cond_6f0
+     const/4 v13, 0x0
+ 
+     .line 137
+@@ -11497,7 +11499,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_70a
++    if-eqz v2, :cond_70c
+ 
+     .line 138
+     invoke-static/range {p1 .. p1}, Lcom/oplus/camera/entry/m;->j(Ljava/lang/String;)Ljava/lang/String;
+@@ -11510,22 +11512,22 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_703
++    if-nez v2, :cond_705
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_703
++    :cond_705
+     move/from16 v23, v4
+ 
+     move/from16 v21, v8
+ 
+     move/from16 p0, v9
+ 
+-    goto :goto_6e8
++    goto :goto_6ea
+ 
+-    :cond_70a
++    :cond_70c
+     move-object/from16 v13, v32
+ 
+     .line 139
+@@ -11533,13 +11535,13 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_722
++    if-eqz v2, :cond_724
+ 
+-    if-nez v11, :cond_703
++    if-nez v11, :cond_705
+ 
+-    if-nez v4, :cond_703
++    if-nez v4, :cond_705
+ 
+-    if-eqz v10, :cond_720
++    if-eqz v10, :cond_722
+ 
+     const-string v2, "com.oplus.feature.video.super.eis.only.wide.support"
+ 
+@@ -11548,20 +11550,20 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_703
++    if-nez v2, :cond_705
+ 
+-    :cond_720
++    :cond_722
+     const/4 v0, 0x0
+ 
+     return v0
+ 
+     .line 141
+-    :cond_722
++    :cond_724
+     invoke-virtual {v6, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_740
++    if-nez v2, :cond_742
+ 
+     move-object/from16 v2, v23
+ 
+@@ -11569,7 +11571,7 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_740
++    if-nez v2, :cond_742
+ 
+     move-object/from16 v2, v25
+ 
+@@ -11577,7 +11579,7 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_740
++    if-nez v2, :cond_742
+ 
+     move-object/from16 v2, v39
+ 
+@@ -11585,9 +11587,9 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_74d
++    if-eqz v2, :cond_74f
+ 
+-    :cond_740
++    :cond_742
+     move/from16 v23, v4
+ 
+     move/from16 v21, v8
+@@ -11600,9 +11602,9 @@
+ 
+     const/4 v4, 0x0
+ 
+-    goto/16 :goto_8a2
++    goto/16 :goto_8a4
+ 
+-    :cond_74d
++    :cond_74f
+     move-object/from16 v2, v33
+ 
+     .line 142
+@@ -11610,7 +11612,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_773
++    if-eqz v2, :cond_775
+ 
+     .line 143
+     sget-object v2, Lp6/f;->h:Ln6/a;
+@@ -11627,28 +11629,28 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_76b
++    if-nez v2, :cond_76d
+ 
+-    if-nez v11, :cond_76b
++    if-nez v11, :cond_76d
+ 
+-    if-nez v12, :cond_76b
++    if-nez v12, :cond_76d
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_76b
++    :cond_76d
+     move/from16 v23, v4
+ 
+     move/from16 v21, v8
+ 
+-    :cond_76f
+-    :goto_76f
++    :cond_771
++    :goto_771
+     move-object/from16 v2, v35
+ 
+-    goto/16 :goto_8a5
++    goto/16 :goto_8a7
+ 
+-    :cond_773
++    :cond_775
+     move/from16 p0, v9
+ 
+     move-object/from16 v2, v27
+@@ -11660,9 +11662,9 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_7e8
++    if-eqz v2, :cond_7ea
+ 
+-    if-nez v11, :cond_7b5
++    if-nez v11, :cond_7b7
+ 
+     .line 145
+     sget-object v2, Lp6/f;->G:Ln6/a;
+@@ -11689,13 +11691,13 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_7b0
++    if-nez v2, :cond_7b2
+ 
+     invoke-static {}, Lcom/oplus/camera/entry/m;->w()Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_7b0
++    if-eqz v2, :cond_7b2
+ 
+     sget-object v2, Lp6/e;->i0:Ln6/a;
+ 
+@@ -11711,31 +11713,31 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_7b2
++    if-nez v2, :cond_7b4
+ 
+-    :cond_7b0
++    :cond_7b2
+     const/4 v2, 0x0
+ 
+-    goto :goto_7b4
++    goto :goto_7b6
+ 
+-    :cond_7b2
+-    :goto_7b2
++    :cond_7b4
++    :goto_7b4
+     const/4 v2, 0x0
+ 
+-    goto :goto_7ba
++    goto :goto_7bc
+ 
+-    :goto_7b4
++    :goto_7b6
+     return v2
+ 
+-    :cond_7b5
++    :cond_7b7
+     move/from16 v23, v4
+ 
+     move/from16 v21, v8
+ 
+-    goto :goto_7b2
++    goto :goto_7b4
+ 
+     .line 148
+-    :goto_7ba
++    :goto_7bc
+     sget-object v4, Lp6/f;->s:Ln6/a;
+ 
+     move-object/from16 v8, v22
+@@ -11759,7 +11761,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_7e6
++    if-eqz v4, :cond_7e8
+ 
+     move-object/from16 v4, v37
+ 
+@@ -11768,7 +11770,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_7e6
++    if-eqz v2, :cond_7e8
+ 
+     sget-object v2, Lp6/f;->G:Ln6/a;
+ 
+@@ -11781,18 +11783,18 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_7e6
++    if-eqz v2, :cond_7e8
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_7e6
++    :cond_7e8
+     const/4 v2, 0x0
+ 
+-    goto :goto_76f
++    goto :goto_771
+ 
+-    :cond_7e8
++    :cond_7ea
+     move/from16 v23, v4
+ 
+     move-object/from16 v4, v21
+@@ -11806,13 +11808,13 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_7f8
++    if-eqz v4, :cond_7fa
+ 
+-    if-nez v11, :cond_76f
++    if-nez v11, :cond_771
+ 
+     return v2
+ 
+-    :cond_7f8
++    :cond_7fa
+     move-object/from16 v4, v30
+ 
+     .line 155
+@@ -11820,7 +11822,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_80f
++    if-eqz v4, :cond_811
+ 
+     .line 156
+     sget-object v4, Lp6/f;->h:Ln6/a;
+@@ -11835,11 +11837,11 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_76f
++    if-nez v4, :cond_771
+ 
+     return v2
+ 
+-    :cond_80f
++    :cond_811
+     move-object/from16 v4, v28
+ 
+     .line 157
+@@ -11847,7 +11849,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_826
++    if-eqz v4, :cond_828
+ 
+     move-object/from16 v4, v19
+ 
+@@ -11862,11 +11864,11 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_76f
++    if-nez v4, :cond_771
+ 
+     return v2
+ 
+-    :cond_826
++    :cond_828
+     move-object/from16 v4, v19
+ 
+     move-object/from16 v2, v35
+@@ -11876,7 +11878,7 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_849
++    if-eqz v8, :cond_84b
+ 
+     .line 160
+     sget-object v4, Lp6/g;->Q:Ln6/a;
+@@ -11885,16 +11887,16 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_83a
++    if-eqz v8, :cond_83c
+ 
+     move-object v8, v13
+ 
+-    goto :goto_83b
++    goto :goto_83d
+ 
+-    :cond_83a
++    :cond_83c
+     move-object v8, v9
+ 
+-    :goto_83b
++    :goto_83d
+     invoke-virtual {v3, v4, v8}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v4
+@@ -11905,13 +11907,13 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_8a5
++    if-nez v4, :cond_8a7
+ 
+     const/4 v8, 0x0
+ 
+     return v8
+ 
+-    :cond_849
++    :cond_84b
+     move-object/from16 v8, v31
+ 
+     .line 161
+@@ -11919,7 +11921,7 @@
+ 
+     move-result v16
+ 
+-    if-eqz v16, :cond_865
++    if-eqz v16, :cond_867
+ 
+     .line 162
+     invoke-static {}, Lcom/oplus/camera/data/DataManager;->getInstance()Lcom/oplus/camera/data/DataManager;
+@@ -11938,13 +11940,13 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_8a5
++    if-nez v4, :cond_8a7
+ 
+     const/4 v8, 0x0
+ 
+     return v8
+ 
+-    :cond_865
++    :cond_867
+     move-object/from16 v31, v8
+ 
+     move-object/from16 v8, v18
+@@ -11954,7 +11956,7 @@
+ 
+     move-result v8
+ 
+-    if-nez v8, :cond_877
++    if-nez v8, :cond_879
+ 
+     move-object/from16 v8, v26
+ 
+@@ -11963,14 +11965,14 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_879
++    if-eqz v8, :cond_87b
+ 
+-    :cond_877
++    :cond_879
+     const/4 v4, 0x0
+ 
+-    goto :goto_89d
++    goto :goto_89f
+ 
+-    :cond_879
++    :cond_87b
+     const-string v8, "street"
+ 
+     .line 165
+@@ -11978,15 +11980,15 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_885
++    if-eqz v8, :cond_887
+ 
+-    if-nez v11, :cond_8a5
++    if-nez v11, :cond_8a7
+ 
+     const/4 v8, 0x0
+ 
+     return v8
+ 
+-    :cond_885
++    :cond_887
+     move-object/from16 v8, v29
+ 
+     .line 166
+@@ -11994,7 +11996,7 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_8a5
++    if-eqz v8, :cond_8a7
+ 
+     .line 167
+     invoke-static {}, Lcom/oplus/camera/data/DataManager;->getInstance()Lcom/oplus/camera/data/DataManager;
+@@ -12009,72 +12011,72 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_8a5
++    if-nez v4, :cond_8a7
+ 
+     const/4 v4, 0x0
+ 
+     return v4
+ 
+-    :goto_89d
+-    if-nez v11, :cond_8a5
++    :goto_89f
++    if-nez v11, :cond_8a7
+ 
+-    if-nez v12, :cond_8a5
++    if-nez v12, :cond_8a7
+ 
+     return v4
+ 
+-    :goto_8a2
+-    if-nez v11, :cond_8a5
++    :goto_8a4
++    if-nez v11, :cond_8a7
+ 
+     return v4
+ 
+     .line 168
+-    :cond_8a5
+-    :goto_8a5
++    :cond_8a7
++    :goto_8a7
+     sget-object v4, Lcom/oplus/camera/entry/m$a;->front_wide:Lcom/oplus/camera/entry/m$a;
+ 
+-    if-ne v0, v4, :cond_8e5
++    if-ne v0, v4, :cond_8e7
+ 
+     .line 169
+     invoke-static {}, Lcom/oplus/camera/common/utils/DeviceUtil;->e()I
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_8b9
++    if-nez v4, :cond_8bb
+ 
+     sget-boolean v4, Lcom/oplus/camera/feature/out/screen/capture/x;->o:Z
+ 
+-    if-eqz v4, :cond_8bb
++    if-eqz v4, :cond_8bd
+ 
+     .line 170
+     invoke-static {}, Lcom/oplus/camera/common/utils/DeviceUtil;->q()Z
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_8bb
++    if-eqz v4, :cond_8bd
+ 
+-    :cond_8b9
++    :cond_8bb
+     const/4 v4, 0x1
+ 
+-    goto :goto_8bd
++    goto :goto_8bf
+ 
+-    :cond_8bb
++    :cond_8bd
+     const/4 v4, 0x1
+ 
+     return v4
+ 
+     .line 171
+-    :goto_8bd
++    :goto_8bf
+     invoke-static {v1, v4}, Lcom/oplus/camera/util/Util;->P(Ljava/lang/String;Z)Z
+ 
+     move-result v8
+ 
+-    if-nez v8, :cond_8c5
++    if-nez v8, :cond_8c7
+ 
+     const/4 v4, 0x0
+ 
+     return v4
+ 
+-    :cond_8c5
++    :cond_8c7
+     const/4 v4, 0x0
+ 
+     .line 172
+@@ -12082,49 +12084,49 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_8cf
++    if-eqz v8, :cond_8d1
+ 
+-    if-nez v11, :cond_8e6
++    if-nez v11, :cond_8e8
+ 
+     return v4
+ 
+     .line 173
+-    :cond_8cf
++    :cond_8d1
+     invoke-virtual {v7, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_8dc
++    if-eqz v8, :cond_8de
+ 
+-    if-nez v11, :cond_8e6
++    if-nez v11, :cond_8e8
+ 
+-    if-eqz v17, :cond_8db
++    if-eqz v17, :cond_8dd
+ 
+-    if-nez v10, :cond_8e6
++    if-nez v10, :cond_8e8
+ 
+-    :cond_8db
++    :cond_8dd
+     return v4
+ 
+     .line 174
+-    :cond_8dc
++    :cond_8de
+     invoke-virtual {v6, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v6
+ 
+-    if-eqz v6, :cond_8e6
++    if-eqz v6, :cond_8e8
+ 
+-    if-nez v11, :cond_8e6
++    if-nez v11, :cond_8e8
+ 
+     return v4
+ 
+-    :cond_8e5
++    :cond_8e7
+     const/4 v4, 0x0
+ 
+     .line 175
+-    :cond_8e6
++    :cond_8e8
+     sget-object v6, Lcom/oplus/camera/entry/m$a;->front_dual:Lcom/oplus/camera/entry/m$a;
+ 
+-    if-ne v0, v6, :cond_904
++    if-ne v0, v6, :cond_906
+ 
+     const-string v6, "sticker"
+ 
+@@ -12133,11 +12135,11 @@
+ 
+     move-result v6
+ 
+-    if-eqz v6, :cond_8f3
++    if-eqz v6, :cond_8f5
+ 
+     return v4
+ 
+-    :cond_8f3
++    :cond_8f5
+     move-object/from16 v6, v38
+ 
+     .line 177
+@@ -12145,7 +12147,7 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_906
++    if-eqz v8, :cond_908
+ 
+     const-string v8, "com.oplus.feature.front.dual.camera.support"
+ 
+@@ -12154,94 +12156,94 @@
+ 
+     move-result v8
+ 
+-    if-nez v8, :cond_906
++    if-nez v8, :cond_908
+ 
+     return v4
+ 
+-    :cond_904
++    :cond_906
+     move-object/from16 v6, v38
+ 
+     .line 179
+-    :cond_906
++    :cond_908
+     sget-object v8, Lcom/oplus/camera/entry/m$a;->back_main:Lcom/oplus/camera/entry/m$a;
+ 
+-    if-ne v8, v0, :cond_91c
++    if-ne v8, v0, :cond_91e
+ 
+     .line 180
+     invoke-virtual {v14, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_913
++    if-eqz v8, :cond_915
+ 
+-    if-eqz v12, :cond_91c
++    if-eqz v12, :cond_91e
+ 
+     return v4
+ 
+     .line 181
+-    :cond_913
++    :cond_915
+     invoke-virtual {v7, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v7
+ 
+-    if-eqz v7, :cond_91c
++    if-eqz v7, :cond_91e
+ 
+-    if-eqz v23, :cond_91c
++    if-eqz v23, :cond_91e
+ 
+     return v4
+ 
+     .line 182
+-    :cond_91c
++    :cond_91e
+     sget-object v4, Lcom/oplus/camera/entry/m$a;->back_dual:Lcom/oplus/camera/entry/m$a;
+ 
+-    if-ne v4, v0, :cond_92c
++    if-ne v4, v0, :cond_92e
+ 
+     .line 183
+     invoke-virtual {v6, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_92c
++    if-eqz v4, :cond_92e
+ 
+-    if-nez v21, :cond_92a
++    if-nez v21, :cond_92c
+ 
+-    if-eqz p0, :cond_92c
++    if-eqz p0, :cond_92e
+ 
+-    :cond_92a
++    :cond_92c
+     const/4 v4, 0x0
+ 
+-    goto :goto_92e
++    goto :goto_930
+ 
+-    :cond_92c
++    :cond_92e
+     const/4 v4, 0x0
+ 
+-    goto :goto_92f
++    goto :goto_931
+ 
+-    :goto_92e
++    :goto_930
+     return v4
+ 
+     .line 184
+-    :goto_92f
++    :goto_931
+     sget-object v7, Lcom/oplus/camera/entry/m$a;->back_second_dual:Lcom/oplus/camera/entry/m$a;
+ 
+-    if-ne v7, v0, :cond_93c
++    if-ne v7, v0, :cond_93e
+ 
+     .line 185
+     invoke-virtual {v6, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v6
+ 
+-    if-eqz v6, :cond_93c
++    if-eqz v6, :cond_93e
+ 
+-    if-nez v21, :cond_93c
++    if-nez v21, :cond_93e
+ 
+     return v4
+ 
+     .line 186
+-    :cond_93c
++    :cond_93e
+     sget-object v4, Lcom/oplus/camera/entry/m$a;->back_microscope:Lcom/oplus/camera/entry/m$a;
+ 
+-    if-ne v4, v0, :cond_95a
++    if-ne v4, v0, :cond_95c
+ 
+     const-string v4, "skinDetect"
+ 
+@@ -12250,7 +12252,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_95a
++    if-eqz v4, :cond_95c
+ 
+     sget-object v4, Lp6/e;->A:Ln6/a;
+ 
+@@ -12267,17 +12269,17 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_95a
++    if-eqz v4, :cond_95c
+ 
+     const/4 v4, 0x0
+ 
+     return v4
+ 
+     .line 189
+-    :cond_95a
++    :cond_95c
+     sget-object v4, Lcom/oplus/camera/entry/m$a;->back_ultra_tele:Lcom/oplus/camera/entry/m$a;
+ 
+-    if-ne v4, v0, :cond_9a9
++    if-ne v4, v0, :cond_9ab
+ 
+     .line 190
+     sget-object v4, Lbe/b;->f:Ln6/a;
+@@ -12292,21 +12294,21 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_96e
++    if-eqz v4, :cond_970
+ 
+     const/4 v4, 0x1
+ 
+     return v4
+ 
+     .line 191
+-    :cond_96e
++    :cond_970
+     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v2
+ 
+     const-string v4, "camera_ultra_tele"
+ 
+-    if-eqz v2, :cond_98f
++    if-eqz v2, :cond_991
+ 
+     .line 192
+     sget-object v2, Lp6/g;->Q:Ln6/a;
+@@ -12315,16 +12317,16 @@
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_980
++    if-eqz v5, :cond_982
+ 
+     move-object v8, v13
+ 
+-    goto :goto_981
++    goto :goto_983
+ 
+-    :cond_980
++    :cond_982
+     move-object v8, v9
+ 
+-    :goto_981
++    :goto_983
+     invoke-virtual {v3, v2, v8}, Lcom/oplus/camera/data/DataManager;->a(Ln6/a;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v2
+@@ -12336,13 +12338,13 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_98f
++    if-eqz v2, :cond_991
+ 
+     const/4 v2, 0x1
+ 
+     return v2
+ 
+-    :cond_98f
++    :cond_991
+     move-object/from16 v2, v31
+ 
+     .line 194
+@@ -12350,7 +12352,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_9a9
++    if-eqz v2, :cond_9ab
+ 
+     .line 195
+     invoke-static {}, Lcom/oplus/camera/data/DataManager;->getInstance()Lcom/oplus/camera/data/DataManager;
+@@ -12367,14 +12369,14 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_9a9
++    if-nez v2, :cond_9ab
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+     .line 196
+-    :cond_9a9
++    :cond_9ab
+     invoke-static/range {p1 .. p2}, Lcom/oplus/camera/entry/m;->b(Ljava/lang/String;Lcom/oplus/camera/entry/m$a;)Z
+ 
+     move-result v0
+diff --git a/classes12/com/oplus/camera/module/a.smali b/classes12/com/oplus/camera/module/a.smali
+index 5156eb25311c3b288f815b00d3abe99d5a1e28ac..60ad65306dae27858564b1d6ef9da6fb42868c7b 100644
+--- a/classes12/com/oplus/camera/module/a.smali
++++ b/classes12/com/oplus/camera/module/a.smali
+@@ -22205,7 +22205,7 @@
+     move-result-object p0
+ 
+     .line 14
+-    const-string v0, "video_size_4kuhd"
++    const-string v0, "video_size_8k"
+ 
+     .line 15
+     .line 16
+@@ -22217,7 +22217,7 @@
+     move-result p0
+ 
+     .line 20
+-    if-eqz p0, :cond_26
++    if-nez p0, :cond_26
+ 
+     .line 21
+     .line 22
+diff --git a/classes12/di/i.smali b/classes12/di/i.smali
+index ed2b6b132e73f325ecc80a9e9d1aee3ff5ba2bc8..280257ecf56f52443abd6a859d0f8e47144bacb1 100644
+--- a/classes12/di/i.smali
++++ b/classes12/di/i.smali
+@@ -2883,7 +2883,7 @@
+     const/4 v4, 0x0
+ 
+     .line 17
+-    if-eqz v0, :cond_2e
++    if-eqz v0, :cond_30
+ 
+     .line 18
+     .line 19
+@@ -2923,11 +2923,13 @@
+     move-result p0
+ 
+     .line 36
+-    if-eqz p0, :cond_2c
++    if-eqz p0, :cond_2e
+ 
+     .line 37
+     .line 38
+-    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    const-string p0, "video_size_8k"
++
++    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     .line 39
+     .line 40
+@@ -2935,22 +2937,22 @@
+     move-result p0
+ 
+     .line 42
+-    if-eqz p0, :cond_2c
++    if-nez p0, :cond_2e
+ 
+     .line 43
+     .line 44
+-    goto :goto_2d
++    goto :goto_2f
+ 
+     .line 45
+-    :cond_2c
++    :cond_2e
+     move v3, v4
+ 
+     .line 46
+-    :goto_2d
++    :goto_2f
+     return v3
+ 
+     .line 47
+-    :cond_2e
++    :cond_30
+     const/16 v0, 0x18
+ 
+     .line 48
+@@ -2971,7 +2973,7 @@
+     move-result v5
+ 
+     .line 57
+-    if-eqz v5, :cond_4a
++    if-eqz v5, :cond_4c
+ 
+     .line 58
+     .line 59
+@@ -2987,7 +2989,7 @@
+     move-result p0
+ 
+     .line 65
+-    if-eqz p0, :cond_49
++    if-eqz p0, :cond_4b
+ 
+     .line 66
+     .line 67
+@@ -3006,11 +3008,11 @@
+     return p0
+ 
+     .line 74
+-    :cond_49
++    :cond_4b
+     return v4
+ 
+     .line 75
+-    :cond_4a
++    :cond_4c
+     const/16 v5, 0x1e
+ 
+     .line 76
+@@ -3031,7 +3033,7 @@
+     move-result v5
+ 
+     .line 85
+-    if-eqz v5, :cond_60
++    if-eqz v5, :cond_62
+ 
+     .line 86
+     .line 87
+@@ -3057,7 +3059,7 @@
+     return p0
+ 
+     .line 97
+-    :cond_60
++    :cond_62
+     invoke-static {}, Lcom/oplus/camera/data/DataManager;->getInstance()Lcom/oplus/camera/data/DataManager;
+ 
+     .line 98
+@@ -3106,30 +3108,30 @@
+     move-result v0
+ 
+     .line 121
+-    if-eqz p0, :cond_7f
++    if-eqz p0, :cond_81
+ 
+     .line 122
+     .line 123
+-    if-eqz v0, :cond_7d
++    if-eqz v0, :cond_7f
+ 
+     .line 124
+     .line 125
+-    goto :goto_7f
++    goto :goto_81
+ 
+     .line 126
+-    :cond_7d
++    :cond_7f
+     move p0, v4
+ 
+     .line 127
+-    goto :goto_80
++    goto :goto_82
+ 
+     .line 128
+-    :cond_7f
+-    :goto_7f
++    :cond_81
++    :goto_81
+     move p0, v3
+ 
+     .line 129
+-    :goto_80
++    :goto_82
+     const/16 v0, 0x3c
+ 
+     .line 130
+@@ -3150,7 +3152,7 @@
+     move-result p2
+ 
+     .line 139
+-    if-eqz p2, :cond_e3
++    if-eqz p2, :cond_e5
+ 
+     .line 140
+     .line 141
+@@ -3174,7 +3176,7 @@
+ 
+     .line 150
+     .line 151
+-    if-eqz p2, :cond_b6
++    if-eqz p2, :cond_b8
+ 
+     .line 152
+     .line 153
+@@ -3186,7 +3188,7 @@
+     move-result p0
+ 
+     .line 157
+-    if-eqz p0, :cond_a6
++    if-eqz p0, :cond_a8
+ 
+     .line 158
+     .line 159
+@@ -3202,11 +3204,11 @@
+     move-result p0
+ 
+     .line 165
+-    if-nez p0, :cond_b4
++    if-nez p0, :cond_b6
+ 
+     .line 166
+     .line 167
+-    :cond_a6
++    :cond_a8
+     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     .line 168
+@@ -3215,7 +3217,7 @@
+     move-result p0
+ 
+     .line 171
+-    if-eqz p0, :cond_b5
++    if-eqz p0, :cond_b7
+ 
+     .line 172
+     .line 173
+@@ -3231,19 +3233,19 @@
+     move-result p0
+ 
+     .line 179
+-    if-eqz p0, :cond_b5
++    if-eqz p0, :cond_b7
+ 
+     .line 180
+     .line 181
+-    :cond_b4
++    :cond_b6
+     return v3
+ 
+     .line 182
+-    :cond_b5
++    :cond_b7
+     return v4
+ 
+     .line 183
+-    :cond_b6
++    :cond_b8
+     const-string p2, "video_size_720p"
+ 
+     .line 184
+@@ -3256,7 +3258,7 @@
+     move-result p2
+ 
+     .line 189
+-    if-eqz p2, :cond_c6
++    if-eqz p2, :cond_c8
+ 
+     .line 190
+     .line 191
+@@ -3272,11 +3274,11 @@
+     move-result p2
+ 
+     .line 197
+-    if-nez p2, :cond_e2
++    if-nez p2, :cond_e4
+ 
+     .line 198
+     .line 199
+-    :cond_c6
++    :cond_c8
+     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     .line 200
+@@ -3285,7 +3287,7 @@
+     move-result p2
+ 
+     .line 203
+-    if-eqz p2, :cond_d4
++    if-eqz p2, :cond_d6
+ 
+     .line 204
+     .line 205
+@@ -3301,11 +3303,11 @@
+     move-result p2
+ 
+     .line 211
+-    if-nez p2, :cond_e2
++    if-nez p2, :cond_e4
+ 
+     .line 212
+     .line 213
+-    :cond_d4
++    :cond_d6
+     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     .line 214
+@@ -3314,7 +3316,7 @@
+     move-result p1
+ 
+     .line 217
+-    if-eqz p1, :cond_e3
++    if-eqz p1, :cond_e5
+ 
+     .line 218
+     .line 219
+@@ -3330,15 +3332,15 @@
+     move-result p1
+ 
+     .line 225
+-    if-eqz p1, :cond_e3
++    if-eqz p1, :cond_e5
+ 
+     .line 226
+     .line 227
+-    :cond_e2
++    :cond_e4
+     return p0
+ 
+     .line 228
+-    :cond_e3
++    :cond_e5
+     return v4
+ .end method
+ 
+diff --git a/classes20/v7/j.smali b/classes20/v7/j.smali
+index 6a6450890c2053b9b0e249c23b71170c41a1372d..f23624b16c4429bd9e73a72b10ed216c51f30e38 100644
+--- a/classes20/v7/j.smali
++++ b/classes20/v7/j.smali
+@@ -4562,7 +4562,7 @@
+ 
+     .line 175
+     :cond_ae
+-    const-string v0, "video_size_4kuhd"
++    const-string v0, "video_size_8k"
+ 
+     .line 176
+     .line 177
+@@ -4574,7 +4574,7 @@
+     move-result p0
+ 
+     .line 181
+-    if-eqz p0, :cond_ce
++    if-nez p0, :cond_ce
+ 
+     .line 182
+     .line 183
